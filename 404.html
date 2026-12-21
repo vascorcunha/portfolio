@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Moved</title>
+<script>
+(function () {
+  var NEW = 'https://photowork.vascorcunha.org';
+  var p = location.pathname;
+  if (/^\/(film|digital|party|sport|index|info|admin)(\/|$)/.test(p) || p === '/vascorcunha-book.pdf' || p === '/sitemap.xml') {
+    location.replace(NEW + p + location.search + location.hash);
+  } else {
+    location.replace('/vascorcunha-error404.html');
+  }
+})();
+</script>
+</head>
+<body>
+<p>This page has moved. <a href="https://photowork.vascorcunha.org/">Photography portfolio</a> · <a href="/">Home</a></p>
+</body>
+</html>
