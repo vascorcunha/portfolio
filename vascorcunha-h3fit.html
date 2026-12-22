@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Title — Portfolio</title>
+  <title>H3 Fit — Vasco R. Cunha</title>
+  <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles-project.css" />
 </head>
 <body id="top">
@@ -16,7 +17,7 @@
   <img src="images/Logo-White.svg" alt="Logo" />
 </a>
     <!-- Replace the "V" above with an <img> later, e.g.:
-         <a href="index.html" class="logo"><img src="logo.svg" alt="Logo"></a> -->
+         <a href="index.html" class="logo"><img loading="lazy" decoding="async" src="logo.svg" alt="Logo"></a> -->
   </header>
 
   <!-- ============================================== -->
@@ -27,7 +28,7 @@
          The browser uses the FIRST source it understands, so put
          the smaller WebM first and MP4 as the fallback.
          The poster image shows while the video loads. -->
-    <img class="hero-bg" src="images/h3fit-5.jpg" alt="Hero image" />
+    <img loading="lazy" decoding="async" class="hero-bg" src="images/h3fit-5.jpg" alt="Hero image" />
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
@@ -74,22 +75,22 @@
   <section class="grid-section">
     <div class="image-grid">
       <a href="#vid1" class="span-tall">
-        <video autoplay loop muted playsinline>
+        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-1.jpg">
           <source src="images/h3fit-1.mp4" type="video/mp4" />
         </video>
       </a>
-      <a href="#vid1" class="span-tall">
-        <video autoplay loop muted playsinline>
+      <a href="#vid2" class="span-tall">
+        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-2.jpg">
           <source src="images/h3fit-2.mp4" type="video/mp4" />
         </video>
       </a>
-      <a href="#vid1" class="span-tall">
-        <video autoplay loop muted playsinline>
+      <a href="#vid3" class="span-tall">
+        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-3.jpg">
           <source src="images/h3fit-3.mp4" type="video/mp4" />
         </video>
       </a>
-      <a href="#vid1" class="span-tall">
-        <video autoplay loop muted playsinline>
+      <a href="#vid4" class="span-tall">
+        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-4.jpg">
           <source src="images/h3fit-4.mp4" type="video/mp4" />
         </video>
       </a>
@@ -113,29 +114,30 @@
   <!-- ============================================== -->
    <div id="vid1" class="popup-overlay">
         <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline>
+        <video controls playsinline preload="none" poster="images/posters/h3fit-1.jpg">
             <source src="images/h3fit-1.mp4" type="video/mp4" />
         </video>
     </div>
-    <div id="vid1" class="popup-overlay">
+    <div id="vid2" class="popup-overlay">
         <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline>
+        <video controls playsinline preload="none" poster="images/posters/h3fit-2.jpg">
             <source src="images/h3fit-2.mp4" type="video/mp4" />
         </video>
     </div>
-    <div id="vid1" class="popup-overlay">
+    <div id="vid3" class="popup-overlay">
         <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline>
+        <video controls playsinline preload="none" poster="images/posters/h3fit-3.jpg">
             <source src="images/h3fit-3.mp4" type="video/mp4" />
         </video>
     </div>
-    <div id="vid1" class="popup-overlay">
+    <div id="vid4" class="popup-overlay">
         <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline>
+        <video controls playsinline preload="none" poster="images/posters/h3fit-4.jpg">
             <source src="images/h3fit-4.mp4" type="video/mp4" />
         </video>
     </div>
 
   <script src="js-project.js"></script>
+  <script src="js-lazy-video.js" defer></script>
 </body>
 </html>

@@ -377,13 +377,14 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
   content: "";
   position: absolute;
   inset: 0;
-  background: url('images/v-gif.gif') center/contain no-repeat;
+  background: url('images/v-gif.webp') center/contain no-repeat;
   opacity: 0;
   transition: opacity 0.2s ease;
   pointer-events: none;
 }
 
-.menu-logo-link:hover::after {
+.menu-logo-link:hover::after,
+.menu-logo-link.is-auto-playing::after {
   opacity: 1;
 }
 
@@ -719,5 +720,18 @@ body[data-state="photography"] .menu-photography-grid {
 
   .photo-caption {
     font-size: 11px;
+  }
+}
+
+/* ================================================================
+   REDUCED MOTION — panels and the menu switch without sliding
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .menu-block,
+  .menu-creative-grid,
+  .menu-photography-grid,
+  .loading-screen,
+  .loading-screen__text {
+    transition-duration: 0.01s !important;
   }
 }

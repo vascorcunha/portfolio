@@ -2,7 +2,9 @@
    V — Menu controller
    - State management (home / creative / photography)
    - Loading screen (CSS-driven; skipped on refresh in same tab)
-   - Keyboard navigation (Arrows + Escape)
+   - Keyboard navigation (Arrows, PageUp/PageDown, Escape)
+   - Scroll / swipe: down opens Creative, up opens Photography
+   - Phone: the centre logo animates by itself after the loader
    - Lazy-loading of grid GIFs / images on first panel open
    ================================================================ */
 (function () {
@@ -196,10 +198,126 @@
         }
         break;
 
+      case 'PageDown':
+        e.preventDefault();
+        stepFromScroll(1);
+        break;
+
+      case 'PageUp':
+        e.preventDefault();
+        stepFromScroll(-1);
+        break;
+
       default:
         break;
     }
   });
+
+
+  /* ----------------------------------------------------------------
+     Scroll / swipe to open
+       scroll down (wheel, trackpad, swipe up, PageDown)  → Creative
+       scroll up   (wheel, trackpad, swipe down, PageUp)  → Photography
+     With a panel open, the opposite direction goes back home.
+     One gesture = one step: a trackpad's inertia tail is ignored
+     until the wheel has been quiet for GESTURE_QUIET_MS.
+     Scrolling inside an open panel that can still scroll is left
+     alone (normal scrolling).
+     ---------------------------------------------------------------- */
+  const SCROLL_DOWN_OPENS = 'creative';
+  const SCROLL_UP_OPENS = 'photography';
+  const WHEEL_THRESHOLD = 30;      // px of wheel travel before a gesture counts
+  const SWIPE_THRESHOLD = 50;      // px of finger travel before a swipe counts
+  const GESTURE_QUIET_MS = 220;    // wheel silence that ends a gesture
+
+  function openPanelEl() {
+    const s = body.getAttribute('data-state');
+    if (s === 'creative') return creativePanel;
+    if (s === 'photography') return photographyPanel;
+    return null;
+  }
+
+  // Can this element scroll further in direction dir (+1 down, -1 up)?
+  function canScroll(el, dir) {
+    if (!el || el.scrollHeight <= el.clientHeight + 1) return false;
+    return dir > 0
+      ? el.scrollTop + el.clientHeight < el.scrollHeight - 1
+      : el.scrollTop > 0;
+  }
+
+  // dir: +1 = scroll down, -1 = scroll up
+  function stepFromScroll(dir) {
+    const state = body.getAttribute('data-state') || 'home';
+    const opens = dir > 0 ? SCROLL_DOWN_OPENS : SCROLL_UP_OPENS;
+    const closes = dir > 0 ? SCROLL_UP_OPENS : SCROLL_DOWN_OPENS;
+    if (state === 'home') setState(opens);
+    else if (state === closes) setState('home');
+  }
+
+  let wheelAcc = 0;
+  let wheelUsed = false;     // this gesture already did something (or scrolled a panel)
+  let wheelTimer = null;
+
+  window.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;  // pinch-zoom on trackpads
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelAcc = 0; wheelUsed = false; }, GESTURE_QUIET_MS);
+    if (wheelUsed) return;
+
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    if (!dy || Math.abs(dy) < Math.abs(e.deltaX)) return;
+    const dir = dy > 0 ? 1 : -1;
+
+    const panel = openPanelEl();
+    if (panel && panel.contains(e.target) && canScroll(panel, dir)) {
+      wheelUsed = true;      // let the panel scroll; don't switch on this gesture's tail
+      return;
+    }
+
+    wheelAcc += dy;
+    if (Math.abs(wheelAcc) >= WHEEL_THRESHOLD) {
+      wheelUsed = true;
+      stepFromScroll(wheelAcc > 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  let touchY = null, touchX = null, touchPanelTop = 0, touchInPanel = null;
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { touchY = null; return; }
+    touchY = e.touches[0].clientY;
+    touchX = e.touches[0].clientX;
+    const panel = openPanelEl();
+    touchInPanel = panel && panel.contains(e.target) ? panel : null;
+    touchPanelTop = touchInPanel ? touchInPanel.scrollTop : 0;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    if (touchY === null) return;
+    const t = e.changedTouches[0];
+    const dy = touchY - t.clientY;   // finger moved up → positive → "scroll down"
+    const dx = touchX - t.clientX;
+    touchY = null;
+    if (Math.abs(dy) < SWIPE_THRESHOLD || Math.abs(dy) < Math.abs(dx) * 1.5) return;
+    // The swipe scrolled the panel's own list → it was normal scrolling
+    if (touchInPanel && touchInPanel.scrollTop !== touchPanelTop) return;
+    if (touchInPanel && canScroll(touchInPanel, dy > 0 ? 1 : -1)) return;
+    stepFromScroll(dy > 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ----------------------------------------------------------------
+     Phone only: the centre logo plays its animation by itself
+     AUTO_LOGO_DELAY_MS after the loading screen has gone.
+     ---------------------------------------------------------------- */
+  const AUTO_LOGO_DELAY_MS = 2000;
+  const LOADER_MS = 3000;          // matches the CSS: fadeOut 1s after 2s
+
+  const logoLink = document.querySelector('.menu-logo-link');
+  if (logoLink && window.matchMedia('(max-width: 768px)').matches) {
+    const skipped = loadingScreen && loadingScreen.classList.contains('is-skipped');
+    setTimeout(() => logoLink.classList.add('is-auto-playing'),
+      (skipped ? 0 : LOADER_MS) + AUTO_LOGO_DELAY_MS);
+  }
 
   /* ----------------------------------------------------------------
      Init
