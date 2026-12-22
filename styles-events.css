@@ -162,17 +162,13 @@ a, button {
   content: "";
   position: absolute;
   inset: 0;
+  background-image: var(--gif);
   background-size: cover;
   background-position: center;
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
 }
-
-/* The hover animation is only fetched once it can be seen:
-   js-hover-gif.js adds .gif-on (cards on screen, or the one hovered).
-   Before, every card's animation downloaded on arrival, even on phones. */
-.photo-img-wrap.gif-on::after { background-image: var(--gif); }
 
 .photo-grid a:hover .photo-img-wrap::after { opacity: 1; }
 
