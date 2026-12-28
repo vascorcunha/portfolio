@@ -6,6 +6,10 @@
 html, body {
   margin: 0;
   padding: 0;
+  background: #fff;
+  color: #000;
+  font-family: 'PP Formula Condensed', sans-serif;
+  font-weight: 200;
 }
 
 a, button {
@@ -44,20 +48,6 @@ a, button {
   justify-self: start;
 }
 
-.book-btn {
-  justify-self: start;
-  font-family: 'PP Formula', sans-serif;
-  padding: 0.75em 1.3em;
-  background: #000;
-  color: #fff;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-.book-btn:hover { opacity: 0.75; }
-
 .header-logo-link {
   display: inline-block;
   position: relative;
@@ -93,8 +83,9 @@ a, button {
 }
 
 .filter-btn {
-  font-family: 'PP Formula', sans-serif;
-  font-size: 15px;
+  font-family: 'PP Formula Condensed', sans-serif;
+  font-weight: 200;
+  font-size: 17px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #000;
@@ -185,8 +176,9 @@ a, button {
 .photo-caption {
   display: block;
   padding: 8px 2px;
-  font-family: 'PP Formula', sans-serif;
-  font-size: 13px;
+  font-family: 'PP Formula Condensed', sans-serif;
+  font-weight: 200;
+  font-size: 15px;
   color: #000;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -218,13 +210,14 @@ a, button {
    ============================================================ */
 @media (max-width: 768px) {
   .page-header {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
     padding: 65px 15px 20px;
   }
+  .header-title:empty { display: none; }
   .header-title {
     font-size: 30px;
   }
-  .page-header:has(.book-btn) { grid-template-columns: auto 1fr; gap: 18px 14px; }
-  .book-btn { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; text-align: center; padding: 1em; }
   .header-logo {
     width: 56px;
     max-width: 14vw;
@@ -236,7 +229,7 @@ a, button {
     gap: 10px 12px;
   }
   .filter-btn {
-    font-size: 12px;
+    font-size: 15px;
     letter-spacing: 0.04em;
     line-height: 1.1;
     text-align: left;
@@ -244,7 +237,7 @@ a, button {
   .photo-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .photo-caption { font-size: 11px; }
+  .photo-caption { font-size: 14px; }
   .album-large { grid-row: span 1; }
   .album-large .photo-img-wrap { height: auto; }
   .album-large .photo-img-wrap img { position: static; height: auto; }

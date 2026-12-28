@@ -117,7 +117,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .title {
   font-family: 'Damn', Helvetica, sans-serif;
   font-weight: normal;
-  font-size: clamp(38px, 4.2vw, 84px);
+  font-size: clamp(46px, 5.3vw, 108px);
   line-height: 0.95;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -144,6 +144,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   padding: 6px;
   margin-left: -6px;
 }
+/* many images: smaller, so the text stays in sight */
+.thumbs:has(.thumb:nth-child(13)) { --thumb: 46px; gap: 13px; }
 .thumb { position: relative; display: block; height: var(--thumb); flex: none; }
 .thumb img { display: block; height: 100%; width: auto; opacity: 0.45; transition: opacity 0.2s ease; }
 .thumb:hover img, .thumb.is-on img { opacity: 1; }
@@ -170,14 +172,62 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .controls {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 8px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.controls button { padding: 8px 0; }
-.controls button:hover, .back:hover { opacity: 0.5; }
+.back:hover { opacity: 0.5; }
+
+/* small outlined buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px 4px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.btn:hover { background: #000; color: #fff; }
+.btn svg { width: 9px; height: 9px; fill: currentColor; flex: none; }
+.btn .i-play { display: none; }
+body:not(.is-playing) .btn .i-play { display: inline; }
+body:not(.is-playing) .btn .i-pause { display: none; }
+
+/* sound and time line: a strip as wide as the film, right under it */
+.stage__media.is-film { height: calc(100% - 2 * var(--edge) - 44px); }
+.stage__media.is-next { visibility: hidden; }
+.film {
+  position: absolute;
+  z-index: 1;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.film[hidden], .film [hidden] { display: none; }
+.film__line {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(#000, #000) 0 50% / var(--done, 0%) 4px no-repeat, linear-gradient(#bbb, #bbb) 0 50% / 100% 1px no-repeat;
+  cursor: pointer;
+}
+.film__line::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 18px; background: #000; border: 0; border-radius: 0; }
+.film__line::-moz-range-thumb { width: 9px; height: 18px; background: #000; border: 0; border-radius: 0; }
+.film__line:focus-visible { outline: 2px solid #000; }
 .count { font-variant-numeric: tabular-nums; min-width: 4.2em; }
-.controls [hidden] { display: none; }
 
 /* ---------- Text ---------- */
 .text { font-size: 1.06rem; line-height: 1.5; max-width: 62ch; }
@@ -218,14 +268,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .more a { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
 .more a:last-child { text-align: right; }
 .more a:hover { opacity: 0.5; }
-/* Always on the same spot in every project; three pushes every few seconds */
-.more .tri--left  { --x: -8px; }
-.more .tri--right { --x: 8px; }
-.more .tri { animation: push 4.5s ease-in-out 0.4s infinite; }
-@keyframes push {
-  0%, 12%, 24%, 36%, 100% { transform: none; }
-  6%, 18%, 30%            { transform: translateX(var(--x)); }
-}
+.more .tri { position: relative; top: -0.09em; }
 
 /* ---------- Phone and narrow windows ---------- */
 @media (max-width: 900px) {
@@ -233,6 +276,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .case { display: block; height: auto; }
   .stage { height: 58vh; height: 58svh; margin-top: 74px; }
   .stage__media { inset: 0 var(--edge); height: 100%; }
+  .stage__media.is-film { height: calc(100% - 44px); }
   .is-zoomed .stage { height: auto; margin: 0; }
   .info { display: block; padding: 0 18px 32px; overflow: visible; }
   .info__top {
@@ -245,7 +289,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .back { padding: 14px 14px 14px 0; }
   .logo img { height: 48px; }
   .info__main { overflow: visible; margin: 0; padding: 0 0 76px; gap: 18px; }
-  .title { font-size: min(11vw, 68px); }
+  .title { font-size: min(14vw, 84px); }
   .thumbs {
     order: -2;
     flex-wrap: nowrap;
@@ -256,7 +300,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   }
   .thumbs::-webkit-scrollbar { display: none; }
   .controls { order: -1; margin-top: -14px; }
-  .controls button { padding: 12px 0; }
+  .btn { padding: 9px 11px 8px; }
   .text, .credits { font-size: 1.15rem; }
   .more {
     position: fixed;

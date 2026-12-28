@@ -18,6 +18,12 @@
     <!-- BIG IMAGE (filled in by js-case.js from the thumbnails below) -->
     <section class="stage" aria-label="Project images">
       <button type="button" class="stage__close" data-do="zoom">Close</button>
+      <!-- under a film: sound and time line -->
+      <div class="film" hidden>
+        <button type="button" class="btn film__sound" data-do="sound">Sound on</button>
+        <input class="film__line" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the film">
+        <span class="film__time"></span>
+      </div>
     </section>
 
     <section class="info">
@@ -49,9 +55,8 @@
         </div>
         <div class="controls">
           <span class="count"></span>
-          <button type="button" data-do="play">Pause</button>
-          <button type="button" data-do="zoom">Full screen</button>
-          <button type="button" data-do="sound" hidden>Sound on</button>
+          <button type="button" class="btn" data-do="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="i-play" d="M2 0l9 6-9 6z"/></svg><span>Pause</span></button>
+          <button type="button" class="btn" data-do="zoom"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 0h5v1.6H1.6V5H0zM12 0v5h-1.6V1.6H7V0zM0 12V7h1.6v3.4H5V12zM12 12H7v-1.6h3.4V7H12z"/></svg><span>Full screen</span></button>
         </div>
 
         <div class="text">
@@ -75,7 +80,7 @@
 
       <nav class="more" aria-label="Other projects">
         <a href="vascorcunha-schoolproject-mmh.html"><span class="tri tri--left"></span>Men's Mental Health</a>
-        <a href="vascorcunha-h3noponto.html">H3 No Ponto<span class="tri tri--right"></span></a>
+        <a href="vascorcunha-dor.html">The Dor Brothers<span class="tri tri--right"></span></a>
       </nav>
     </section>
   </main>

@@ -243,7 +243,7 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
 
 .arrow-label {
   position: absolute;
-  top: calc(50% - 0.45vw);
+  top: calc(50% - 0.85vw);   /* middle of the letters */
   transform: translateY(-50%);
   width: 60px;
   height: 80px;
@@ -253,8 +253,8 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
   align-items: center;
   justify-content: center;
 }
-.arrow-label--creative    { left: -66px;  --x: -13px; --y: 0; --shape: polygon(100% 0, 0 50%, 100% 100%); }
-.arrow-label--photography { right: -66px; --x: 13px;  --y: 0; --shape: polygon(0 0, 100% 50%, 0 100%); }
+.arrow-label--creative    { left: -54px;  --x: -13px; --y: 0; --shape: polygon(100% 0, 0 50%, 100% 100%); }
+.arrow-label--photography { right: calc(-54px + 0.4vw); --x: 13px;  --y: 0; --shape: polygon(0 0, 100% 50%, 0 100%); }
 
 .arrow-label::before {
   content: "";
@@ -276,40 +276,39 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
 body[data-state="creative"] .arrow-label--creative       { --x: 13px;  --shape: polygon(0 0, 100% 50%, 0 100%); }
 body[data-state="photography"] .arrow-label--photography { --x: -13px; --shape: polygon(100% 0, 0 50%, 100% 100%); }
 
-/* "Who am I": shows only while the arrows push, with an arrow to the V */
+/* "who am i?": a small note, drawn by hand next to the V. It draws itself,
+   stays a moment and goes. --note = seconds between one time and the next */
 .whoami {
+  --note: 14s;
   position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font: 200 1.25rem/1 'PP Formula Condensed', sans-serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  top: calc(100% + 6px);
+  left: 58%;
+  width: 170px;
+  height: auto;
+  overflow: visible;
   color: #000;
+  pointer-events: none;
   opacity: 0;
-  animation: whoami var(--cycle) ease var(--start) infinite;
+  animation: note var(--note) linear calc(var(--start) + 2.5s) infinite;
 }
-.whoami::before {
-  content: "";
-  --x: 0;
-  --y: -6px;
-  width: 16px;
-  height: 9px;
-  background: #000;
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
-  animation: arrow-push var(--cycle) ease-in-out var(--start) infinite;
+.whoami__line, .whoami__head {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 101;
 }
+.whoami__line { animation: note-line var(--note) ease-out calc(var(--start) + 2.5s) infinite; }
+.whoami__head { animation: note-head var(--note) ease-out calc(var(--start) + 2.5s) infinite; }
+.whoami__text { fill: currentColor; opacity: 0; animation: note-text var(--note) linear calc(var(--start) + 2.5s) infinite; }
 body:not([data-state="home"]) .whoami { display: none; }
 
-@keyframes whoami {
-  0%, 48%, 100% { opacity: 0; }
-  5%, 41%       { opacity: 1; }
-}
+@keyframes note      { 0%, 36%, 100% { opacity: 0; } 1%, 32% { opacity: 0.75; } }
+@keyframes note-text { 0% { opacity: 0; } 3%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes note-line { 0%, 3% { stroke-dashoffset: 101; } 7%, 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 101; } }
+@keyframes note-head { 0%, 7% { stroke-dashoffset: 101; } 9%, 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 101; } }
 
 /* Phone: the words are one above the other, so the arrows point up and down */
 @media (max-width: 768px) {
@@ -318,12 +317,11 @@ body:not([data-state="home"]) .whoami { display: none; }
   .arrow-label { left: 50%; right: auto; transform: translateX(-50%); width: 110px; height: 56px; }
   .arrow-label::before { width: 22px; height: 12px; }
   .arrow-label--creative    { top: -50px; bottom: auto; --x: 0; --y: -10px; --shape: polygon(0 100%, 50% 0, 100% 100%); }
-  .arrow-label--photography { top: auto; bottom: -50px; --x: 0; --y: 10px;  --shape: polygon(0 0, 50% 100%, 100% 0); }
+  .arrow-label--photography { top: auto; bottom: -37px; --x: 0; --y: 10px;  --shape: polygon(0 0, 50% 100%, 100% 0); }
   body[data-state="creative"] .arrow-label--creative       { --x: 0; --y: 10px;  --shape: polygon(0 0, 50% 100%, 100% 0); }
   body[data-state="photography"] .arrow-label--photography { --x: 0; --y: -10px; --shape: polygon(0 100%, 50% 0, 100% 100%); }
 
-  .whoami { top: 50%; left: calc(100% + 14px); transform: translateY(-50%); flex-direction: row; font-size: 1.15rem; }
-  .whoami::before { --x: -6px; --y: 0; width: 9px; height: 16px; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .whoami { top: 58%; left: calc(100% + 2px); width: 142px; }
 }
 
 /* ================================================================

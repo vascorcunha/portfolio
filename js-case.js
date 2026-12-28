@@ -16,6 +16,9 @@
   const count = document.querySelector('.count');
   const playBtn = document.querySelector('[data-do="play"]');
   const soundBtn = document.querySelector('[data-do="sound"]');
+  const bar = document.querySelector('.film');
+  const range = document.querySelector('.film__line');
+  const time = document.querySelector('.film__time');
   const zoomBtns = document.querySelectorAll('[data-do="zoom"]');
   if (!stage || !thumbs.length) return;
 
@@ -25,6 +28,7 @@
   let playing = many;
   let sound = false;
   let media = null;
+  let dragging = false;
   let toEnd = false;        // the film on screen plays to its end
   let resume = false;       // go on by itself after full screen
 
@@ -38,32 +42,65 @@
     rect.style.height = 'calc(100% - 4px)';
   });
 
-  function preload(i) {
-    const t = thumbs[(i + thumbs.length) % thumbs.length];
-    if (!isVideo(t)) new Image().src = t.href;
+  /* ---- Images and films are made one step ahead ----
+     The next one already waits, hidden, inside the page. Films are fully
+     requested before their turn, so they start at once. */
+  const waiting = new Map();
+
+  function make(i) {
+    const t = thumbs[i];
+    let el;
+    if (isVideo(t)) {
+      el = document.createElement('video');
+      el.muted = true;
+      el.defaultMuted = true;
+      el.playsInline = true;
+      el.setAttribute('playsinline', '');
+      el.preload = 'auto';
+      if (t.dataset.poster) el.poster = t.dataset.poster;
+      el.className = 'stage__media is-film is-next';
+    } else {
+      el = document.createElement('img');
+      el.alt = t.dataset.alt || '';
+      el.className = 'stage__media is-next';
+    }
+    el.src = t.href;
+    stage.prepend(el);
+    return el;
+  }
+
+  function prepare(i) {
+    const n = (i + thumbs.length) % thumbs.length;
+    waiting.forEach((el, k) => { if (k !== n) { drop(el); waiting.delete(k); } });
+    if (n !== index && !waiting.has(n)) waiting.set(n, make(n));
+  }
+
+  function drop(el) {
+    if (el.tagName === 'VIDEO') { el.pause(); el.removeAttribute('src'); el.load(); }
+    el.remove();
+  }
+
+  // Browsers may refuse to start a film with sound: then it starts without
+  function start(el) {
+    const p = el.play();
+    if (p) p.catch(() => {
+      if (media !== el || el.muted) return;
+      el.muted = true;
+      sound = false;
+      labelSound();
+      const again = el.play();
+      if (again) again.catch(() => {});
+    });
   }
 
   function show(i, chosen) {
     index = (i + thumbs.length) % thumbs.length;
     const t = thumbs[index];
-    toEnd = isVideo(t) && !!(chosen || sound);
-    const old = stage.querySelector('.stage__media');
-    let el;
-    let ready = 'load';
-
-    if (isVideo(t)) {
-      el = document.createElement('video');
-      el.muted = !sound;
-      el.loop = !toEnd;
-      el.autoplay = true;
-      el.playsInline = true;
-      el.poster = t.dataset.poster || '';
-      ready = 'playing';
-    } else {
-      el = document.createElement('img');
-      el.alt = t.dataset.alt || '';
-    }
-    el.className = 'stage__media';
+    const film = isVideo(t);
+    toEnd = film && !!(chosen || sound);
+    const old = media;
+    const el = waiting.get(index) || make(index);
+    waiting.delete(index);
     media = el;
 
     thumbs.forEach((x) => {
@@ -75,25 +112,74 @@
     t.style.setProperty('--gone', '0s');
 
     // The time only starts to count once the image is really there
-    el.addEventListener(ready, () => {
-      if (media !== el) return;
+    const begin = () => {
+      if (media !== el || t.classList.contains('is-timing')) return;
       if (toEnd) followFilm();
       t.classList.add('is-timing');
-    }, { once: true });
-    el.addEventListener('ended', () => { if (media === el && playing) show(index + 1); });
-    el.addEventListener('error', () => { if (media === el) t.classList.add('is-timing'); }, { once: true });
-    el.src = t.href;
-    if (old) old.remove();
-    stage.prepend(el);
-    if (isVideo(t)) { const p = el.play(); if (p) p.catch(() => {}); }
+      prepare(index + 1);
+    };
+    el.addEventListener('error', () => { if (media === el) { toEnd = false; begin(); } }, { once: true });
+    if (film) {
+      el.muted = !sound;
+      el.loop = !toEnd;
+      el.addEventListener('playing', begin);
+      el.addEventListener('ended', () => { if (media === el && playing) show(index + 1); });
+      el.addEventListener('timeupdate', () => { if (media === el) line(); });
+      el.addEventListener('loadedmetadata', () => { if (media === el) place(); });
+      start(el);
+    } else if (el.complete && el.naturalWidth) begin();
+    else el.addEventListener('load', begin, { once: true });
+
+    el.classList.remove('is-next');
+    if (old && old !== el) drop(old);
 
     const row = t.parentElement;
     if (row.scrollWidth > row.clientWidth) {
       row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
     }
     if (count) count.textContent = two(index + 1) + ' / ' + two(thumbs.length);
-    if (soundBtn) soundBtn.hidden = !(isVideo(t) && t.dataset.sound === '1');
-    preload(index + 1);
+    bar.hidden = !film;
+    if (film) { soundBtn.hidden = t.dataset.sound !== '1'; line(); place(); }
+  }
+
+  /* ---- Sound and time line under a film ---- */
+  const clock = (s) => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
+
+  function line() {
+    const d = media.duration || 0;
+    const k = d ? media.currentTime / d : 0;
+    if (!dragging) range.value = Math.round(k * 1000);
+    range.style.setProperty('--done', k * 100 + '%');
+    time.textContent = d ? clock(media.currentTime) + ' / ' + clock(d) : '';
+  }
+
+  // The strip takes the width of the film itself, not of the whole area
+  function place() {
+    if (!media || media.tagName !== 'VIDEO') return;
+    const w = media.offsetWidth, h = media.offsetHeight;
+    const r = media.videoWidth ? media.videoWidth / media.videoHeight : w / h;
+    const fw = Math.min(w, h * r), fh = Math.min(h, w / r);
+    const bw = Math.max(fw, Math.min(w, 260));
+    bar.style.width = bw + 'px';
+    bar.style.left = media.offsetLeft + (w - bw) / 2 + 'px';
+    bar.style.top = media.offsetTop + (h + fh) / 2 + 'px';
+  }
+  window.addEventListener('resize', place);
+
+  range.addEventListener('input', () => {
+    if (!media.duration) return;
+    dragging = true;
+    media.currentTime = range.value / 1000 * media.duration;
+    playOut();
+    line();
+  });
+  range.addEventListener('change', () => { dragging = false; });
+
+  // From here the film runs to its end before the next image comes
+  function playOut() {
+    toEnd = true;
+    media.loop = false;
+    followFilm();
   }
 
   // The frame closes together with the end of the film
@@ -106,18 +192,17 @@
   function setPlaying(on) {
     playing = on && many;
     page.classList.toggle('is-playing', playing);
-    if (playBtn) { playBtn.textContent = playing ? 'Pause' : 'Play'; playBtn.hidden = !many; }
+    if (playBtn) { playBtn.querySelector('span').textContent = playing ? 'Pause' : 'Play'; playBtn.hidden = !many; }
   }
+
+  function labelSound() { soundBtn.textContent = sound ? 'Sound off' : 'Sound on'; }
 
   function setSound(on) {
     sound = on;
-    if (media && media.tagName === 'VIDEO') media.muted = !on;
-    if (soundBtn) soundBtn.textContent = on ? 'Sound off' : 'Sound on';
-    if (on && media && media.tagName === 'VIDEO') {      // let the film run to the end
-      toEnd = true;
-      media.loop = false;
-      followFilm();
-    }
+    labelSound();
+    if (!media || media.tagName !== 'VIDEO') return;
+    media.muted = !on;
+    if (on) { playOut(); if (media.paused) start(media); }
   }
 
   function choose(i) { show(i, true); }
@@ -126,7 +211,7 @@
     page.classList.toggle('is-zoomed', on);
     if (on) { resume = playing; setPlaying(false); }
     else if (resume) { setPlaying(true); if (media && media.ended) show(index + 1); }
-    if (media && media.tagName === 'VIDEO') media.controls = on;
+    place();
   }
 
   // The frame closed: next image
@@ -136,15 +221,15 @@
 
   thumbs.forEach((t, i) => t.addEventListener('click', (e) => { e.preventDefault(); choose(i); }));
   if (playBtn) playBtn.addEventListener('click', () => {
-    if (playing) { setPlaying(false); if (toEnd) media.pause(); }
-    else { setPlaying(true); if (toEnd && media.paused && !media.ended) media.play(); else show(index + 1); }
+    if (playing) { setPlaying(false); if (media.tagName === 'VIDEO') media.pause(); }
+    else { setPlaying(true); if (media.tagName === 'VIDEO' && !media.ended) { playOut(); start(media); } else show(index + 1); }
   });
   if (soundBtn) soundBtn.addEventListener('click', () => setSound(!sound));
   zoomBtns.forEach((b) => b.addEventListener('click', () => zoom(!page.classList.contains('is-zoomed'))));
 
   // Click = full screen. Swipe = previous / next.
   let x0 = null, y0 = 0, swiped = false;
-  stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; swiped = false; });
+  stage.addEventListener('pointerdown', (e) => { if (bar.contains(e.target)) return; x0 = e.clientX; y0 = e.clientY; swiped = false; });
   stage.addEventListener('pointerup', (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0, dy = e.clientY - y0;
@@ -154,7 +239,6 @@
   stage.addEventListener('dragstart', (e) => e.preventDefault());
   stage.addEventListener('click', (e) => {
     if (swiped || !e.target.classList.contains('stage__media')) return;
-    if (e.target.controls) return;  // a film in full screen keeps its own controls
     zoom(!page.classList.contains('is-zoomed'));
   });
 
@@ -162,7 +246,8 @@
     if (e.key === 'Escape') {
       if (page.classList.contains('is-zoomed')) zoom(false);
       else location.href = document.querySelector('.back').href;
-    } else if (e.key === 'ArrowRight' && many) choose(index + 1);
+    } else if (e.target === range) return;      // the arrows move the film
+    else if (e.key === 'ArrowRight' && many) choose(index + 1);
     else if (e.key === 'ArrowLeft' && many) choose(index - 1);
   });
 
