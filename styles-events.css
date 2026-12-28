@@ -137,6 +137,9 @@ a, button {
 .photo-img-wrap {
   position: relative;
   width: 100%;
+  /* Keeps each card at its real height before its photo loads, so the page
+     does not jump and only the animations on screen are downloaded. */
+  aspect-ratio: 3 / 2;
   overflow: hidden;
 }
 
