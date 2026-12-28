@@ -57,7 +57,7 @@ header,
 .loading-screen {
   position: fixed;
   inset: 0;
-  background: #141414;
+  background: #000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -99,16 +99,27 @@ header,
 }
 
 @media (max-width: 768px) {
+  /* The sentence sits in the middle of what is really visible: phone
+     browsers hide part of the page behind their bars. The black goes on
+     under those bars too. */
   .loading-screen {
     font-size: 4vw;
+    bottom: auto;
+    height: 100vh;
+    height: 100svh;
+    box-shadow: 0 0 0 100vmax #000;
   }
+  html:has(.loading-screen:not(.is-skipped)) { animation: groundToWhite 1s ease 2s backwards; }
 
   .loading-screen__text {
     white-space: normal;
     text-align: center;
     padding: 0 1rem;
+    text-box: trim-both cap alphabetic;
   }
 }
+
+@keyframes groundToWhite { from { background: #000; } }
 
 /* ================================================================
    MENU WRAPPER
@@ -167,8 +178,10 @@ body[data-state="home"] .menu-block {
     transform: translateY(calc(-50% - 32vh));  /* only "Photography" stays, at the top */
   }
 
+  /* The V in the middle of the visible screen, where the sentence was */
   body[data-state="home"] .menu-block {
     transform: translateY(0);
+    transform: translateY(calc(50svh - 47.5vh));
   }
 }
 
