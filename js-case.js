@@ -1,8 +1,10 @@
 /* ==================================================================
    PROJECT PAGE
    - Shows the images one after the other; each stays for its own time
-     (data-s on the thumbnail, in seconds).
-   - Choosing an image stops the sequence. "Play" starts it again.
+     (data-s on the thumbnail, in seconds). Films stay 15 s at most.
+   - A chosen image stays 8 seconds, then the sequence goes on.
+   - A chosen film, or a film with the sound on, plays to its end.
+   - "Pause" stops everything until "Play".
    - Arrow keys and swipes move between images, Esc leaves full screen.
    ================================================================== */
 (function () {
@@ -17,11 +19,14 @@
   const zoomBtns = document.querySelectorAll('[data-do="zoom"]');
   if (!stage || !thumbs.length) return;
 
+  const CHOSEN_SECONDS = 8;
   const many = thumbs.length > 1;
   let index = -1;
   let playing = many;
   let sound = false;
   let media = null;
+  let toEnd = false;        // the film on screen plays to its end
+  let resume = false;       // go on by itself after full screen
 
   const two = (n) => String(n).padStart(2, '0');
   const isVideo = (t) => /\.mp4$/.test(t.getAttribute('href'));
@@ -38,9 +43,10 @@
     if (!isVideo(t)) new Image().src = t.href;
   }
 
-  function show(i) {
+  function show(i, chosen) {
     index = (i + thumbs.length) % thumbs.length;
     const t = thumbs[index];
+    toEnd = isVideo(t) && !!(chosen || sound);
     const old = stage.querySelector('.stage__media');
     let el;
     let ready = 'load';
@@ -48,7 +54,7 @@
     if (isVideo(t)) {
       el = document.createElement('video');
       el.muted = !sound;
-      el.loop = true;
+      el.loop = !toEnd;
       el.autoplay = true;
       el.playsInline = true;
       el.poster = t.dataset.poster || '';
@@ -65,10 +71,16 @@
       x.classList.toggle('is-on', x === t);
       if (x === t) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
     });
-    t.style.setProperty('--slot', (window.caseSeconds && !isVideo(t) ? window.caseSeconds : t.dataset.s) + 's');
+    t.style.setProperty('--slot', Math.max(Number(t.dataset.s), chosen ? CHOSEN_SECONDS : 0) + 's');
+    t.style.setProperty('--gone', '0s');
 
     // The time only starts to count once the image is really there
-    el.addEventListener(ready, () => { if (media === el) t.classList.add('is-timing'); }, { once: true });
+    el.addEventListener(ready, () => {
+      if (media !== el) return;
+      if (toEnd) followFilm();
+      t.classList.add('is-timing');
+    }, { once: true });
+    el.addEventListener('ended', () => { if (media === el && playing) show(index + 1); });
     el.addEventListener('error', () => { if (media === el) t.classList.add('is-timing'); }, { once: true });
     el.src = t.href;
     if (old) old.remove();
@@ -84,6 +96,13 @@
     preload(index + 1);
   }
 
+  // The frame closes together with the end of the film
+  function followFilm() {
+    const t = thumbs[index];
+    if (media.duration) t.style.setProperty('--slot', media.duration + 's');
+    t.style.setProperty('--gone', -media.currentTime + 's');
+  }
+
   function setPlaying(on) {
     playing = on && many;
     page.classList.toggle('is-playing', playing);
@@ -94,26 +113,31 @@
     sound = on;
     if (media && media.tagName === 'VIDEO') media.muted = !on;
     if (soundBtn) soundBtn.textContent = on ? 'Sound off' : 'Sound on';
-    if (on) setPlaying(false);      // let the film run to the end
+    if (on && media && media.tagName === 'VIDEO') {      // let the film run to the end
+      toEnd = true;
+      media.loop = false;
+      followFilm();
+    }
   }
 
-  function choose(i) { setPlaying(false); show(i); }
+  function choose(i) { show(i, true); }
 
   function zoom(on) {
     page.classList.toggle('is-zoomed', on);
-    if (on) setPlaying(false);
+    if (on) { resume = playing; setPlaying(false); }
+    else if (resume) { setPlaying(true); if (media && media.ended) show(index + 1); }
     if (media && media.tagName === 'VIDEO') media.controls = on;
   }
 
   // The frame closed: next image
   document.addEventListener('animationend', (e) => {
-    if (e.animationName === 'frame' && playing) show(index + 1);
+    if (e.animationName === 'frame' && playing && !toEnd) show(index + 1);
   });
 
   thumbs.forEach((t, i) => t.addEventListener('click', (e) => { e.preventDefault(); choose(i); }));
   if (playBtn) playBtn.addEventListener('click', () => {
-    if (playing) setPlaying(false);
-    else { if (sound) setSound(false); setPlaying(true); show(index + 1); }
+    if (playing) { setPlaying(false); if (toEnd) media.pause(); }
+    else { setPlaying(true); if (toEnd && media.paused && !media.ended) media.play(); else show(index + 1); }
   });
   if (soundBtn) soundBtn.addEventListener('click', () => setSound(!sound));
   zoomBtns.forEach((b) => b.addEventListener('click', () => zoom(!page.classList.contains('is-zoomed'))));
@@ -141,22 +165,6 @@
     } else if (e.key === 'ArrowRight' && many) choose(index + 1);
     else if (e.key === 'ArrowLeft' && many) choose(index - 1);
   });
-
-  /* ---- The title fills the width of its column ---- */
-  const title = document.querySelector('.title');
-  function fit() {
-    if (!title) return;
-    title.style.whiteSpace = 'nowrap';
-    title.style.display = 'inline-block';
-    title.style.fontSize = '100px';
-    const room = title.parentElement.clientWidth;
-    const size = Math.min(100 * room / title.offsetWidth, window.innerHeight * 0.2, 190);
-    title.style.fontSize = Math.floor(size) + 'px';
-    title.style.display = 'block';
-  }
-  fit();
-  if (document.fonts) document.fonts.ready.then(fit);
-  window.addEventListener('resize', fit);
 
   setPlaying(many);
   show(0);

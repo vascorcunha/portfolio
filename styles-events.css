@@ -44,6 +44,20 @@ a, button {
   justify-self: start;
 }
 
+.book-btn {
+  justify-self: start;
+  font-family: 'PP Formula', sans-serif;
+  padding: 0.75em 1.3em;
+  background: #000;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.book-btn:hover { opacity: 0.75; }
+
 .header-logo-link {
   display: inline-block;
   position: relative;
@@ -209,6 +223,8 @@ a, button {
   .header-title {
     font-size: 30px;
   }
+  .page-header:has(.book-btn) { grid-template-columns: auto 1fr; gap: 18px 14px; }
+  .book-btn { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; text-align: center; padding: 1em; }
   .header-logo {
     width: 56px;
     max-width: 14vw;

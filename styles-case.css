@@ -75,10 +75,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .info {
   display: flex;
   flex-direction: column;
-  gap: 26px;
   min-width: 0;
-  padding: var(--edge) calc(var(--edge) + 12px) var(--edge) 20px;
-  overflow-y: auto;
+  min-height: 0;
+  padding: var(--edge) calc(var(--edge) + 12px) 0 20px;
 }
 .info__top {
   display: flex;
@@ -101,12 +100,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .back .tri { margin-right: 10px; }
 .logo img { display: block; height: 64px; }
 
-.info__main { margin: auto 0; display: flex; flex-direction: column; gap: 22px; }
+/* Only this part scrolls, so the top and the arrows below never move */
+.info__main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -6px;
+  padding: 7vh 6px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  scrollbar-width: thin;
+}
+.info__main > * { flex: none; }
 
 .title {
   font-family: 'Damn', Helvetica, sans-serif;
   font-weight: normal;
-  font-size: 5vw;               /* js-case.js grows it to fill the column */
+  font-size: clamp(38px, 4.2vw, 84px);
   line-height: 0.95;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -153,9 +164,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   stroke-dasharray: 100;
   stroke-dashoffset: 0;
 }
-.is-playing .thumb.is-timing rect { animation: frame var(--slot, 5s) linear both; }
+.is-playing .thumb.is-timing rect { animation: frame var(--slot, 3s) linear var(--gone, 0s) both; }
 @keyframes frame { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.is-held .thumb rect { animation-play-state: paused !important; }
 
 .controls {
   display: flex;
@@ -194,9 +204,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   font-size: 1.5rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  position: sticky;             /* always in sight, even with a long text */
-  bottom: calc(-1 * var(--edge));
-  margin-bottom: calc(-1 * var(--edge));
+  position: relative;
   padding: 10px 0 18px;
   background: var(--paper);
 }
@@ -210,11 +218,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .more a { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
 .more a:last-child { text-align: right; }
 .more a:hover { opacity: 0.5; }
-.more .tri--right { animation: nudge-right 3.6s ease-in-out infinite; }
-@keyframes nudge-right {
-  0%, 70%, 100% { transform: none; }
-  78%, 92% { transform: translateX(6px); }
-  85% { transform: translateX(1px); }
+/* Always on the same spot in every project; three pushes every few seconds */
+.more .tri--left  { --x: -8px; }
+.more .tri--right { --x: 8px; }
+.more .tri { animation: push 4.5s ease-in-out 0.4s infinite; }
+@keyframes push {
+  0%, 12%, 24%, 36%, 100% { transform: none; }
+  6%, 18%, 30%            { transform: translateX(var(--x)); }
 }
 
 /* ---------- Phone and narrow windows ---------- */
@@ -234,7 +244,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   }
   .back { padding: 14px 14px 14px 0; }
   .logo img { height: 48px; }
-  .info__main { display: flex; gap: 18px; }
+  .info__main { overflow: visible; margin: 0; padding: 0 0 76px; gap: 18px; }
+  .title { font-size: min(11vw, 68px); }
   .thumbs {
     order: -2;
     flex-wrap: nowrap;
@@ -247,6 +258,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .controls { order: -1; margin-top: -14px; }
   .controls button { padding: 12px 0; }
   .text, .credits { font-size: 1.15rem; }
-  .more { position: static; margin: 36px 0 0; font-size: 1.35rem; }
+  .more {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 5;
+    padding: 6px 18px max(8px, env(safe-area-inset-bottom));
+    border-top: 5px solid;
+    font-size: 1.3rem;
+  }
+  .more a { padding: 12px 0; }
   .more::before { display: none; }
 }

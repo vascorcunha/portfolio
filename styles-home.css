@@ -236,128 +236,94 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
 /* ================================================================
    ARROW DECORATIONS
    ================================================================ */
-.menu-block::before,
-.menu-block::after {
-  content: "";
-  position: absolute;
-  top: 40%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border: 10px solid transparent;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
+/* The arrows. Every few seconds they give three pushes outwards, so it
+   is clear there is something to open on each side. The box around the
+   arrow is what you tap. --start = seconds before the first push. */
+.menu-wrapper { --start: 0.4s; --cycle: 4.5s; }
 
-.menu-block::before {
-  left: -40px;
-  border-right-color: #000;
-}
-
-.menu-block::after {
-  right: -40px;
-  border-left-color: #000;
-}
-
-/* Real clickable hit-area around each arrow */
 .arrow-label {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 0.45vw);
   transform: translateY(-50%);
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 80px;
   cursor: pointer;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.arrow-label--creative    { left: -66px;  --x: -13px; --y: 0; --shape: polygon(100% 0, 0 50%, 100% 100%); }
+.arrow-label--photography { right: -66px; --x: 13px;  --y: 0; --shape: polygon(0 0, 100% 50%, 0 100%); }
 
-.arrow-label--creative {
-  left: -55px;
+.arrow-label::before {
+  content: "";
+  width: 13px;
+  height: 24px;
+  background: #000;
+  clip-path: var(--shape);
+  animation: arrow-push var(--cycle) ease-in-out var(--start) infinite;
+}
+.menu-block:hover .arrow-label::before { opacity: 0.5; }
+.menu-block .arrow-label:hover::before { opacity: 1; }
+
+@keyframes arrow-push {
+  0%, 12%, 24%, 36%, 100% { transform: none; }
+  6%, 18%, 30%            { transform: translate(var(--x), var(--y)); }
 }
 
-.arrow-label--photography {
-  right: -55px;
+/* Section open: its arrow points, and pushes, the way back */
+body[data-state="creative"] .arrow-label--creative       { --x: 13px;  --shape: polygon(0 0, 100% 50%, 0 100%); }
+body[data-state="photography"] .arrow-label--photography { --x: -13px; --shape: polygon(100% 0, 0 50%, 100% 100%); }
+
+/* "Who am I": shows only while the arrows push, with an arrow to the V */
+.whoami {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font: 200 1.25rem/1 'PP Formula Condensed', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #000;
+  opacity: 0;
+  animation: whoami var(--cycle) ease var(--start) infinite;
+}
+.whoami::before {
+  content: "";
+  --x: 0;
+  --y: -6px;
+  width: 16px;
+  height: 9px;
+  background: #000;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  animation: arrow-push var(--cycle) ease-in-out var(--start) infinite;
+}
+body:not([data-state="home"]) .whoami { display: none; }
+
+@keyframes whoami {
+  0%, 48%, 100% { opacity: 0; }
+  5%, 41%       { opacity: 1; }
 }
 
-.menu-block:hover::before,
-.menu-block:hover::after {
-  opacity: 0.5;
-}
-
-/* The arrows give two small pushes outwards every few seconds, so it is
-   clear there is something to open on each side. */
-.menu-block::before { animation: arrow-nudge-left 4s ease-in-out 1.5s infinite; }
-.menu-block::after  { animation: arrow-nudge-right 4s ease-in-out 1.5s infinite; }
-
-@keyframes arrow-nudge-left {
-  0%, 24%, 100% { translate: 0 0; }
-  6%, 18%       { translate: -10px 0; }
-  12%           { translate: -2px 0; }
-}
-@keyframes arrow-nudge-right {
-  0%, 24%, 100% { translate: 0 0; }
-  6%, 18%       { translate: 10px 0; }
-  12%           { translate: 2px 0; }
-}
-
-/* Section open: its arrow turns around and points the way back */
-body[data-state="creative"] .menu-block::before,
-body[data-state="photography"] .menu-block::after { rotate: 180deg; }
-
-/* Mobile: arrows on top/bottom */
+/* Phone: the words are one above the other, so the arrows point up and down */
 @media (max-width: 768px) {
-  .menu-block::before,
-  .menu-block::after {
-    left: 50%;
-    transform: translateX(-50%);
-    border: 10px solid transparent;
-  }
+  .loading-screen:not(.is-skipped) ~ .menu-wrapper { --start: 2.4s; }   /* after the opening sentence */
 
-  .menu-block::before {
-    top: -30px;
-    bottom: auto;
-    border-bottom-color: #000;
-    border-right-color: transparent;
-  }
+  .arrow-label { left: 50%; right: auto; transform: translateX(-50%); width: 110px; height: 56px; }
+  .arrow-label::before { width: 22px; height: 12px; }
+  .arrow-label--creative    { top: -50px; bottom: auto; --x: 0; --y: -10px; --shape: polygon(0 100%, 50% 0, 100% 100%); }
+  .arrow-label--photography { top: auto; bottom: -50px; --x: 0; --y: 10px;  --shape: polygon(0 0, 50% 100%, 100% 0); }
+  body[data-state="creative"] .arrow-label--creative       { --x: 0; --y: 10px;  --shape: polygon(0 0, 50% 100%, 100% 0); }
+  body[data-state="photography"] .arrow-label--photography { --x: 0; --y: -10px; --shape: polygon(0 100%, 50% 0, 100% 100%); }
 
-  .menu-block::after {
-    bottom: -30px;
-    top: auto;
-    border-top-color: #000;
-    border-left-color: transparent;
-  }
-
-  @keyframes arrow-nudge-left {
-    0%, 24%, 100% { translate: 0 0; }
-    6%, 18%       { translate: 0 -10px; }
-    12%           { translate: 0 -2px; }
-  }
-  @keyframes arrow-nudge-right {
-    0%, 24%, 100% { translate: 0 0; }
-    6%, 18%       { translate: 0 10px; }
-    12%           { translate: 0 2px; }
-  }
-
-  .arrow-label {
-    width: 60px;
-    height: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .arrow-label--creative {
-    top: -45px;
-    bottom: auto;
-    transform: translateX(-50%);
-  }
-
-  .arrow-label--photography {
-    bottom: -45px;
-    top: auto;
-    transform: translateX(-50%);
-  }
+  .whoami { top: 50%; left: calc(100% + 14px); transform: translateY(-50%); flex-direction: row; font-size: 1.15rem; }
+  .whoami::before { --x: -6px; --y: 0; width: 9px; height: 16px; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
 }
 
 /* ================================================================
@@ -680,3 +646,6 @@ body[data-state="photography"] .menu-photography-grid {
 .no-slide .menu-block,
 .no-slide .menu-creative-grid,
 .no-slide .menu-photography-grid { transition: none !important; }
+
+/* Three albums: the first one is big, so there is no empty corner */
+.menu-photography-grid a:first-child:nth-last-child(3) { grid-column: 1 / -1; }

@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Who Am I — Vasco R. Cunha</title>
+  <title>Who am I — Vasco R. Cunha</title>
+  <meta name="description" content="Art director, creative and photographer from Lisbon. Experience, prizes, CV and contacts.">
+  <meta property="og:title" content="Who am I — Vasco R. Cunha">
+  <meta property="og:description" content="Art director, creative and photographer from Lisbon. Experience, prizes, CV and contacts.">
+  <meta property="og:image" content="https://www.vascorcunha.org/images/share.png">
   <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
   <style>
@@ -11,10 +15,10 @@
 
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background: #fff;
       font-family: 'PP Formula Condensed', system-ui, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* ── Hide any Squarespace chrome ── */
@@ -31,16 +35,15 @@
     h1, h2, h3 { font-weight: normal; }
 
     /* ════════════════════════════
-       PAGE SHELL — desktop: no scroll
+       PAGE SHELL — fills the window, scrolls only if it is very low
        ════════════════════════════ */
     .page {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      overflow: hidden;
-      padding: 0 6%;
+      min-height: 100vh;
+      padding: 24px 6%;
     }
 
     /* ── GO BACK ── */
@@ -68,7 +71,7 @@
       align-items: center;
       gap: 5%;
       width: 100%;
-      height: 75vh;
+      min-height: 75vh;
     }
 
     .col {
@@ -97,6 +100,22 @@
       line-height: 1.6;
       margin: 0.3rem 0;
     }
+
+    /* ── Experience: the lines of the CV ── */
+    .col h2 {
+      font-family: 'Damn', sans-serif;
+      font-weight: normal;
+      text-transform: uppercase;
+      font-size: 2.1vw;
+      letter-spacing: 0.05em;
+      margin: 2rem 0 0.5rem;
+    }
+    .exp { width: 100%; max-width: 400px; margin: 0; border-top: 5px solid #000; text-align: left; line-height: 1.35; }
+    .exp div { display: grid; grid-template-columns: 2fr 3fr; border-bottom: 1px solid #000; padding: 6px 0; }
+    .exp dt, .exp dd { margin: 0; }
+    .exp dd { border-left: 1px solid #000; padding-left: 12px; }
+    .mail { color: #000; margin-top: 1rem; text-decoration: none; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .mail:hover { opacity: 0.5; }
 
     /* ── Center column ── */
     .profile-img {
@@ -154,7 +173,7 @@
 
       .cols {
         flex-direction: column;
-        height: auto;
+        min-height: 0;
         gap: 0;
         width: 100%;
       }
@@ -189,6 +208,9 @@
       }
 
       .col h1    { font-size: 15vw; }
+      .col h2    { font-size: 9vw; }
+      .exp       { max-width: none; font-size: 4vw; }
+      .mail      { font-size: 4.4vw; padding: 8px 0; }
       .meta      { font-size: 4vw; line-height: 1.4; }
 
       .profile-img { width: 82%; }
@@ -218,6 +240,13 @@
       <h1>Who am I</h1>
       <p class="meta">I'm a 24-year-old Art Director / Creative with over 3 years of experience in the advertising world and more than 5 years running my own photography business.</p>
       <p class="meta">I love to work, to create, and to do as much as possible. I want to become the best at what I do, and I want to learn from and work with people who can help me reach my goal.</p>
+      <h2>Experience</h2>
+      <dl class="exp">
+        <div><dt>Fifty Foot Studio</dt><dd>Creative Director, Co-Founder<br>2025 — Ongoing</dd></div>
+        <div><dt>Dentsu Iberia</dt><dd>Art Director / Creative<br>2023 — 2025</dd></div>
+        <div><dt>Freelance</dt><dd>Designer<br>2022 — Ongoing</dd></div>
+        <div><dt>Self-employed</dt><dd>Events and sports photographer, post-production<br>2021 — Ongoing</dd></div>
+      </dl>
     </div>
 
     <!-- CENTER -->
@@ -235,6 +264,7 @@
            class="resume-btn" download>Download CV</a>
         <a href="https://photowork.vascorcunha.org/" class="resume-btn">Photography portfolio</a>
       </div>
+      <a class="mail" href="mailto:vascorcunha.web@gmail.com">vascorcunha.web@gmail.com</a>
       <div class="social-icons">
         <a href="https://www.instagram.com/vascorcunha_photography/" target="_blank" aria-label="Photography Instagram">
           <svg class="icon" aria-hidden="true" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
@@ -256,7 +286,7 @@
       <p class="meta">2025 — Shortlist — CCP — Print</p>
       <p class="meta">2025 — 3rd Place — Young Lions PT — Print and Outdoor</p>
       <p class="meta">2024 — Finalist — Young Lions PT — Print and Outdoor</p>
-      <p class="meta">300+ Photography Events Done</p>
+      <p class="meta">300+ Photography Events Done by December 2026</p>
       <p class="meta">European Rugby Tournament SUB19 Official Photographer</p>
     </div>
 
