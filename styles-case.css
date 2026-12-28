@@ -105,8 +105,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  margin: 0 -6px;
-  padding: 7vh 6px 40px;
+  /* the text stops well below the logo and fades out there */
+  margin: 24px -6px 0;
+  padding: max(32px, 7vh - 24px) 6px 40px;
+  -webkit-mask-image: linear-gradient(transparent, #000 28px);
+  mask-image: linear-gradient(transparent, #000 28px);
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -305,7 +308,7 @@ body:not(.is-playing) .btn .i-pause { display: none; }
   }
   .back { padding: 14px 14px 14px 0; }
   .logo img { height: 48px; }
-  .info__main { overflow: visible; margin: 0; padding: 0 0 76px; gap: 18px; }
+  .info__main { overflow: visible; -webkit-mask-image: none; mask-image: none; margin: 0; padding: 0 0 76px; gap: 18px; }
   .title { font-size: min(14vw, 84px); }
   .thumbs {
     order: -2;
