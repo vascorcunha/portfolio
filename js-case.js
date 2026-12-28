@@ -133,7 +133,6 @@
     el.classList.remove('is-next');
     if (old && old !== el) drop(old);
 
-    const row = t.parentElement;
     if (row.scrollWidth > row.clientWidth) {
       row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
     }
@@ -141,6 +140,16 @@
     bar.hidden = !film;
     if (film) { soundBtn.hidden = t.dataset.sound !== '1'; line(); place(); }
   }
+
+  /* ---- The row of small images fades where there is more to see ---- */
+  const row = thumbs[0].parentElement;
+  function fade() {
+    row.classList.toggle('more-left', row.scrollLeft > 4);
+    row.classList.toggle('more-right', row.scrollLeft < row.scrollWidth - row.clientWidth - 4);
+  }
+  row.addEventListener('scroll', fade, { passive: true });
+  window.addEventListener('resize', fade);
+  window.addEventListener('load', fade);
 
   /* ---- Sound and time line under a film ---- */
   const clock = (s) => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
@@ -195,7 +204,7 @@
     if (playBtn) { playBtn.querySelector('span').textContent = playing ? 'Pause' : 'Play'; playBtn.hidden = !many; }
   }
 
-  function labelSound() { soundBtn.textContent = sound ? 'Sound off' : 'Sound on'; }
+  function labelSound() { soundBtn.querySelector('span').textContent = sound ? 'Sound off' : 'Sound on'; }
 
   function setSound(on) {
     sound = on;
@@ -252,5 +261,6 @@
   });
 
   setPlaying(many);
+  fade();
   show(0);
 })();

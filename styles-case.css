@@ -139,13 +139,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 /* ---------- Thumbnails ---------- */
 .thumbs {
   display: flex;
-  flex-wrap: wrap;
+  position: relative;
   gap: 16px;
-  padding: 6px;
-  margin-left: -6px;
+  padding: 8px;
+  margin-left: -8px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-/* many images: smaller, so the text stays in sight */
-.thumbs:has(.thumb:nth-child(13)) { --thumb: 46px; gap: 13px; }
+.thumbs::-webkit-scrollbar { display: none; }
+/* One row. When it is longer than the column it fades out on the side
+   where there is more, and follows the image on screen (js-case.js) */
+.thumbs { --l: 0px; --r: 0px; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+.thumbs.more-left { --l: 110px; }
+.thumbs.more-right { --r: 110px; }
 .thumb { position: relative; display: block; height: var(--thumb); flex: none; }
 .thumb img { display: block; height: 100%; width: auto; opacity: 0.45; transition: opacity 0.2s ease; }
 .thumb:hover img, .thumb.is-on img { opacity: 1; }
@@ -198,6 +204,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .btn .i-play { display: none; }
 body:not(.is-playing) .btn .i-play { display: inline; }
 body:not(.is-playing) .btn .i-pause { display: none; }
+
+/* Letters exactly in the middle of their box: the box is measured from the
+   letters, not from the empty space the font carries above and below */
+.btn, .award, .pdfs a, .stage__close { text-box: trim-both cap alphabetic; }
+@supports (text-box: trim-both cap alphabetic) {
+  .btn { padding-block: 9px; }
+  .award { padding-block: 6px; align-self: center; }
+  .pdfs a { padding-block: 13px; }
+  .stage__close { padding-block: 17px; }
+}
+.btn span { display: block; text-box: trim-both cap alphabetic; }
 
 /* sound and time line: a strip as wide as the film, right under it */
 .stage__media.is-film { height: calc(100% - 2 * var(--edge) - 44px); }
@@ -292,15 +309,14 @@ body:not(.is-playing) .btn .i-pause { display: none; }
   .title { font-size: min(14vw, 84px); }
   .thumbs {
     order: -2;
-    flex-wrap: nowrap;
-    overflow-x: auto;
     margin: 6px -18px 0;
     padding: 8px 20px;
-    scrollbar-width: none;
   }
-  .thumbs::-webkit-scrollbar { display: none; }
+  .thumbs.more-left { --l: 60px; }
+  .thumbs.more-right { --r: 60px; }
   .controls { order: -1; margin-top: -14px; }
   .btn { padding: 9px 11px 8px; }
+  @supports (text-box: trim-both cap alphabetic) { .btn { padding-block: 12px; } }
   .text, .credits { font-size: 1.15rem; }
   .more {
     position: fixed;

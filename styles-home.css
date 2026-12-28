@@ -236,10 +236,10 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
 /* ================================================================
    ARROW DECORATIONS
    ================================================================ */
-/* The arrows. Every few seconds they give three pushes outwards, so it
-   is clear there is something to open on each side. The box around the
+/* The arrows. Both move out and back in at the same moment, again and
+   again, so it is clear there is something to open on each side. The box around the
    arrow is what you tap. --start = seconds before the first push. */
-.menu-wrapper { --start: 0.4s; --cycle: 4.5s; }
+.menu-wrapper { --start: 0.4s; --cycle: 1.8s; }
 
 .arrow-label {
   position: absolute;
@@ -268,8 +268,8 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
 .menu-block .arrow-label:hover::before { opacity: 1; }
 
 @keyframes arrow-push {
-  0%, 12%, 24%, 36%, 100% { transform: none; }
-  6%, 18%, 30%            { transform: translate(var(--x), var(--y)); }
+  0%, 100% { transform: none; }
+  50%      { transform: translate(var(--x), var(--y)); }
 }
 
 /* Section open: its arrow points, and pushes, the way back */
@@ -279,17 +279,15 @@ body[data-state="photography"] .arrow-label--photography { --x: -13px; --shape: 
 /* "who am i?": a small note, drawn by hand next to the V. It draws itself,
    stays a moment and goes. --note = seconds between one time and the next */
 .whoami {
-  --note: 14s;
+  --note: 7s;
   position: absolute;
-  top: calc(100% + 6px);
-  left: 58%;
   width: 170px;
   height: auto;
   overflow: visible;
   color: #000;
   pointer-events: none;
   opacity: 0;
-  animation: note var(--note) linear calc(var(--start) + 2.5s) infinite;
+  animation: note var(--note) linear calc(var(--start) + 0.6s) infinite;
 }
 .whoami__line, .whoami__head {
   fill: none;
@@ -300,15 +298,28 @@ body[data-state="photography"] .arrow-label--photography { --x: -13px; --shape: 
   stroke-dasharray: 100 200;
   stroke-dashoffset: 101;
 }
-.whoami__line { animation: note-line var(--note) ease-out calc(var(--start) + 2.5s) infinite; }
-.whoami__head { animation: note-head var(--note) ease-out calc(var(--start) + 2.5s) infinite; }
-.whoami__text { fill: currentColor; opacity: 0; animation: note-text var(--note) linear calc(var(--start) + 2.5s) infinite; }
+.whoami__line { animation: note-line var(--note) ease-out calc(var(--start) + 0.6s) infinite; }
+.whoami__head { animation: note-head var(--note) ease-out calc(var(--start) + 0.6s) infinite; }
+.whoami__text { fill: currentColor; opacity: 0; animation: note-text var(--note) linear calc(var(--start) + 0.6s) infinite; }
 body:not([data-state="home"]) .whoami { display: none; }
 
-@keyframes note      { 0%, 36%, 100% { opacity: 0; } 1%, 32% { opacity: 0.75; } }
+/* Each time it comes in another place (js-home.js changes data-spot).
+   The arrow is mirrored so it always points to the V, the words are not. */
+.whoami[data-spot^="below"] { top: calc(100% + 6px); }
+.whoami[data-spot^="above"] { bottom: calc(100% + 6px); }
+.whoami[data-spot$="right"] { left: 58%; }
+.whoami[data-spot$="left"]  { right: 58%; }
+.whoami[data-spot="below-left"] .whoami__arrow  { transform: translate(240px, 0) scale(-1, 1); }
+.whoami[data-spot="above-right"] .whoami__arrow { transform: translate(0, 90px) scale(1, -1); }
+.whoami[data-spot="above-left"] .whoami__arrow  { transform: translate(240px, 90px) scale(-1, -1); }
+.whoami[data-spot="below-left"] .whoami__words  { transform: translate(-72px, 0); }
+.whoami[data-spot="above-right"] .whoami__words { transform: translate(0, -34px); }
+.whoami[data-spot="above-left"] .whoami__words  { transform: translate(-72px, -34px); }
+
+@keyframes note      { 0%, 72%, 100% { opacity: 0; } 1%, 64% { opacity: 0.75; } }
 @keyframes note-text { 0% { opacity: 0; } 3%, 99% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes note-line { 0%, 3% { stroke-dashoffset: 101; } 7%, 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 101; } }
-@keyframes note-head { 0%, 7% { stroke-dashoffset: 101; } 9%, 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 101; } }
+@keyframes note-line { 0%, 5% { stroke-dashoffset: 101; } 13%, 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 101; } }
+@keyframes note-head { 0%, 13% { stroke-dashoffset: 101; } 17%, 99% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 101; } }
 
 /* Phone: the words are one above the other, so the arrows point up and down */
 @media (max-width: 768px) {
@@ -321,7 +332,11 @@ body:not([data-state="home"]) .whoami { display: none; }
   body[data-state="creative"] .arrow-label--creative       { --x: 0; --y: 10px;  --shape: polygon(0 0, 50% 100%, 100% 0); }
   body[data-state="photography"] .arrow-label--photography { --x: 0; --y: -10px; --shape: polygon(0 100%, 50% 0, 100% 100%); }
 
-  .whoami { top: 58%; left: calc(100% + 2px); width: 142px; }
+  .whoami { width: 142px; }
+  .whoami[data-spot$="right"] { left: calc(100% + 2px); right: auto; }
+  .whoami[data-spot$="left"]  { right: calc(100% + 2px); left: auto; }
+  .whoami[data-spot^="below"] { top: 58%; bottom: auto; }
+  .whoami[data-spot^="above"] { bottom: 58%; top: auto; }
 }
 
 /* ================================================================

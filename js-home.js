@@ -72,6 +72,20 @@
   }
 
   /* ----------------------------------------------------------------
+     "who am i?": every time the note comes back it is in another place
+     ---------------------------------------------------------------- */
+  const note = document.querySelector('.whoami');
+  if (note) {
+    const spots = ['below-right', 'above-left', 'below-left', 'above-right'];
+    let spot = 0;
+    note.addEventListener('animationiteration', (e) => {
+      if (e.target !== note) return;
+      spot = (spot + 1) % spots.length;
+      note.dataset.spot = spots[spot];
+    });
+  }
+
+  /* ----------------------------------------------------------------
      State management
      ---------------------------------------------------------------- */
   function setState(next) {

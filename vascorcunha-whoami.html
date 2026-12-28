@@ -102,19 +102,6 @@
       margin: 0.3rem 0;
     }
 
-    /* ── Experience: the lines of the CV ── */
-    .col h2 {
-      font-family: 'Damn', sans-serif;
-      font-weight: normal;
-      text-transform: uppercase;
-      font-size: 2.1vw;
-      letter-spacing: 0.05em;
-      margin: 2rem 0 0.5rem;
-    }
-    .exp { width: 100%; max-width: 400px; margin: 0; border-top: 5px solid #000; text-align: left; line-height: 1.35; }
-    .exp div { display: grid; grid-template-columns: 2fr 3fr; border-bottom: 1px solid #000; padding: 6px 0; }
-    .exp dt, .exp dd { margin: 0; }
-    .exp dd { border-left: 1px solid #000; padding-left: 12px; }
     .mail { color: #000; margin-top: 1rem; text-decoration: none; font-size: 1.05rem; letter-spacing: 0.03em; }
     .mail:hover { opacity: 0.5; }
 
@@ -137,6 +124,10 @@
       letter-spacing: 0.06em;
       text-decoration: none;
       transition: opacity 0.2s;
+    }
+    /* letters exactly in the middle of the box */
+    @supports (text-box: trim-both cap alphabetic) {
+      .resume-btn { text-box: trim-both cap alphabetic; padding-block: 1em; }
     }
     .resume-btn:hover { opacity: 0.75; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.6em; justify-content: center; }
@@ -209,8 +200,6 @@
       }
 
       .col h1    { font-size: 15vw; }
-      .col h2    { font-size: 9vw; }
-      .exp       { max-width: none; font-size: 4vw; }
       .mail      { font-size: 4.4vw; padding: 8px 0; }
       .meta      { font-size: 4vw; line-height: 1.4; }
 
@@ -241,13 +230,6 @@
       <h1>Who am I</h1>
       <p class="meta">I'm a 24-year-old Art Director / Creative with over 3 years of experience in the advertising world and more than 5 years running my own photography business.</p>
       <p class="meta">I love to work, to create, and to do as much as possible. I want to become the best at what I do, and I want to learn from and work with people who can help me reach my goal.</p>
-      <h2>Experience</h2>
-      <dl class="exp">
-        <div><dt>Fifty Foot Studio</dt><dd>Creative Director, Co-Founder<br>2025 — Ongoing</dd></div>
-        <div><dt>Dentsu Iberia</dt><dd>Art Director / Creative<br>2023 — 2025</dd></div>
-        <div><dt>Freelance</dt><dd>Designer<br>2022 — Ongoing</dd></div>
-        <div><dt>Self-employed</dt><dd>Events and sports photographer, post-production<br>2021 — Ongoing</dd></div>
-      </dl>
     </div>
 
     <!-- CENTER -->
@@ -282,11 +264,11 @@
     <!-- RIGHT -->
     <div class="col col--right">
       <h1>Milestones</h1>
-      <p class="meta">2026 — Shortlist — CCP — Open Brief</p>
-      <p class="meta">2025 — Silver — CCP — Print and Outdoor</p>
-      <p class="meta">2025 — Shortlist — CCP — Print</p>
-      <p class="meta">2025 — 3rd Place — Young Lions PT — Print and Outdoor</p>
-      <p class="meta">2024 — Finalist — Young Lions PT — Print and Outdoor</p>
+      <p class="meta">2026 Shortlist - CCP: Open Brief</p>
+      <p class="meta">2025 Silver - CCP: Print and Outdoor</p>
+      <p class="meta">2025 Shortlist - CCP: Print</p>
+      <p class="meta">2025 3rd Place - Young Lions PT: Print and Outdoor</p>
+      <p class="meta">2024 Finalist - Young Lions PT: Print and Outdoor</p>
       <p class="meta">300+ Photography Events Done by December 2026</p>
       <p class="meta">European Rugby Tournament SUB19 Official Photographer</p>
     </div>
