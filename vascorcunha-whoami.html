@@ -159,8 +159,8 @@
       }
 
       .go-back-wrap {
-        padding-top: max(80px, env(safe-area-inset-top));
-        padding-bottom: 0.6rem;
+        padding-top: max(28px, env(safe-area-inset-top));
+        margin-bottom: 1.1rem;
       }
 
       .cols {
@@ -181,18 +181,17 @@
         padding: 0 8vw;
       }
 
-      /* Centre section fills most of the first viewport */
-      .col--center {
-        min-height: 80vh;
-        justify-content: center;
-        padding-bottom: 2rem;
-      }
+      /* The first screen always shows the "Who am I" title under the icons,
+         so it is clear there is more below */
+      .col--center { padding-bottom: 0; }
 
       .col--left,
       .col--right {
         padding-top: 6vh;
         padding-bottom: 6vh;
       }
+
+      .col--left { padding-top: 26px; }
 
       /* last section gets safe-area bottom padding */
       .col--right {
@@ -203,7 +202,7 @@
       .mail      { font-size: 4.4vw; padding: 8px 0; }
       .meta      { font-size: 4vw; line-height: 1.4; }
 
-      .profile-img { width: 82%; }
+      .profile-img { width: auto; max-width: 82%; height: calc(100vh - 340px); height: calc(100svh - 340px); min-height: 220px; max-height: 101vw; object-fit: contain; }
       .resume-btn  { font-size: 3.5vw; padding: 0.85em 2em; }
 
       .social-icons a { font-size: 6.5vw; }
