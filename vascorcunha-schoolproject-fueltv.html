@@ -1,192 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fuel TV — Vasco R. Cunha</title>
+  <meta name="description" content="FUEL TV was one of the world&#x27;s top radical sports channels; a Portuguese network broadcasting skateboarding, surfing, motocross, snowboarding, and more.…">
+  <meta property="og:title" content="Fuel TV — Vasco R. Cunha">
+  <meta property="og:description" content="FUEL TV was one of the world&#x27;s top radical sports channels; a Portuguese network broadcasting skateboarding, surfing, motocross, snowboarding, and more.…">
+  <meta property="og:image" content="https://www.vascorcunha.org/images/posters/Fueltv-loop.jpg">
   <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles-project.css" />
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles-case.css">
 </head>
-<body id="top">
+<body>
+  <main class="case">
 
-  <!-- ============================================== -->
-  <!-- HEADER (logo only, scrolls away with the page) -->
-  <!-- ============================================== -->
-  <header class="topbar">
-    <a href="index.html" class="logo" aria-label="Home">
-  <img src="images/Logo-White.svg" alt="Logo" />
-</a>
-    <!-- Replace the "V" above with an <img> later, e.g.:
-         <a href="index.html" class="logo"><img loading="lazy" decoding="async" src="logo.svg" alt="Logo"></a> -->
-  </header>
+    <!-- BIG IMAGE (filled in by js-case.js from the thumbnails below) -->
+    <section class="stage" aria-label="Project images">
+      <button type="button" class="stage__close" data-do="zoom">Close</button>
+    </section>
 
-  <!-- ============================================== -->
-  <!-- HERO: full-screen image, gradient, headline    -->
-  <!-- ============================================== -->
-  <section class="hero">
-    <!-- Replace the file paths below with your own media.
-         The browser uses the FIRST source it understands, so put
-         the smaller WebM first and MP4 as the fallback.
-         The poster image shows while the video loads. -->
-    <video
-      class="hero-bg"
-      autoplay
-      loop
-      muted
-      playsinline poster="images/posters/Fueltv-loop.jpg">
-      <source src="images/Fueltv-loop.mp4"  type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
+    <section class="info">
+      <div class="info__top">
+        <a class="back" href="index.html#creative"><span class="tri tri--left"></span>Go back</a>
+        <a class="logo" href="index.html" aria-label="Home"><img src="images/Logo-Black.svg" alt="V"></a>
+      </div>
 
-    <div class="hero-content">
-      <div class="hero-text">
-        <h1 class="hero-headline">FUEL TV</h1>
-        <div class="hero-meta">
-          <span class="hero-tag">School project</span>
-          <span class="hero-year">2020</span>
+      <div class="info__main">
+        <div>
+          <h1 class="title">FUEL TV</h1>
+          <div class="meta">
+            <span>School project</span>
+            <span>2020</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================== -->
-  <!-- PROJECT INFO: two columns                      -->
-  <!-- Left  = description (left-aligned)             -->
-  <!-- Right = PDF link + credits (right-aligned)     -->
-  <!-- On mobile, right column appears first.         -->
-  <!-- ============================================== -->
-  <section class="project-info">
-    <div class="info-container">
-
-      <div class="info-left">
-        <p>
-          FUEL TV was one of the world's top radical sports channels; a Portuguese network broadcasting skateboarding, surfing, motocross, snowboarding, and more. Launched in 2008, it built a global following but gradually faded from public consciousness.
-        </p>
-        <p>
-          As a project, I took on a short-term re-brand, not a full overhaul, but a cycle-break to refresh the channel's identity while preserving what made it iconic: its collaborations with artists worldwide.
-        </p>
-        <p>
-            The visual direction leans into bright colours and childish cartoons — bold and playful, but not naïve. Think Adult Swim. The goal was something instantly recognisable, versatile across formats, and fun to engage with.
-        </p>
-        <ul class="info-list">
-            <li>The project culminated in three videos as part of the class brief:</li>
-            <li>· Identity slide - communicating the refreshed brand;</li>
-            <li>· Continuation slide - maintaining visual flow;</li>
-            <li>· Program slide - applied to channel programming;</li>
-        </ul>
-      </div>
-
-      <div class="info-right">
-        <div class="credits">
-          <p>Research - Vasco R. Cunha</p>
-          <p>Art Direction - Vasco R. Cunha</p>
-          <p>Animation / Motion - Vasco R. Cunha</p>
+        <!-- IMAGES: one line each. href = file, data-s = seconds on screen -->
+        <div class="thumbs">
+          <a class="thumb" href="images/Fueltv-loop.mp4" data-s="11.3" data-alt="Fuel TV, image 1" data-poster="images/posters/Fueltv-loop.jpg" aria-label="Show image 1"><img src="images/thumbs/Fueltv-loop.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/Fueltv-6.mp4" data-s="11.3" data-alt="Fuel TV, image 2" data-poster="images/posters/Fueltv-6.jpg" data-sound="1" aria-label="Show image 2"><img src="images/thumbs/Fueltv-6.jpg" alt="" width="216" height="144"></a>
+          <a class="thumb" href="images/Fueltv-7.mp4" data-s="15" data-alt="Fuel TV, image 3" data-poster="images/posters/Fueltv-7.jpg" data-sound="1" aria-label="Show image 3"><img src="images/thumbs/Fueltv-7.jpg" alt="" width="216" height="144"></a>
+          <a class="thumb" href="images/Fueltv-8.mp4" data-s="15" data-alt="Fuel TV, image 4" data-poster="images/posters/Fueltv-8.jpg" data-sound="1" aria-label="Show image 4"><img src="images/thumbs/Fueltv-8.jpg" alt="" width="216" height="144"></a>
+          <a class="thumb" href="images/Fueltv-1.jpg" data-s="5" data-alt="Fuel TV, image 5" aria-label="Show image 5"><img src="images/thumbs/Fueltv-1.jpg" alt="" width="257" height="144"></a>
+          <a class="thumb" href="images/Fueltv-2.jpg" data-s="5" data-alt="Fuel TV, image 6" aria-label="Show image 6"><img src="images/thumbs/Fueltv-2.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/Fueltv-3.jpg" data-s="5" data-alt="Fuel TV, image 7" aria-label="Show image 7"><img src="images/thumbs/Fueltv-3.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/Fueltv-4.jpg" data-s="5" data-alt="Fuel TV, image 8" aria-label="Show image 8"><img src="images/thumbs/Fueltv-4.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/Fueltv-5.jpg" data-s="5" data-alt="Fuel TV, image 9" aria-label="Show image 9"><img src="images/thumbs/Fueltv-5.jpg" alt="" width="256" height="144"></a>
         </div>
+        <div class="controls">
+          <span class="count"></span>
+          <button type="button" data-do="play">Pause</button>
+          <button type="button" data-do="zoom">Full screen</button>
+          <button type="button" data-do="sound" hidden>Sound on</button>
+        </div>
+
+        <div class="text">
+          <p>FUEL TV was one of the world's top radical sports channels; a Portuguese network broadcasting skateboarding, surfing, motocross, snowboarding, and more. Launched in 2008, it built a global following but gradually faded from public consciousness.</p>
+          <p>As a project, I took on a short-term re-brand, not a full overhaul, but a cycle-break to refresh the channel's identity while preserving what made it iconic: its collaborations with artists worldwide.</p>
+          <p>The visual direction leans into bright colours and childish cartoons — bold and playful, but not naïve. Think Adult Swim. The goal was something instantly recognisable, versatile across formats, and fun to engage with.</p>
+          <ul>
+          <li>The project culminated in three videos as part of the class brief:</li>
+          <li>· Identity slide - communicating the refreshed brand;</li>
+          <li>· Continuation slide - maintaining visual flow;</li>
+          <li>· Program slide - applied to channel programming;</li>
+          </ul>
+        </div>
+
+        <dl class="credits">
+          <div><dt>Research</dt><dd>Vasco R. Cunha</dd></div>
+          <div><dt>Art Direction</dt><dd>Vasco R. Cunha</dd></div>
+          <div><dt>Animation / Motion</dt><dd>Vasco R. Cunha</dd></div>
+        </dl>
       </div>
 
-    </div>
-  </section>
+      <nav class="more" aria-label="Other projects">
+        <a href="vascorcunha-schoolproject-mmh.html"><span class="tri tri--left"></span>Men's Mental Health</a>
+        <a href="vascorcunha-h3noponto.html">H3 No Ponto<span class="tri tri--right"></span></a>
+      </nav>
+    </section>
+  </main>
 
-  <!-- ============================================== -->
-  <!-- IMAGE GRID                                     -->
-  <!-- Add class="span-two" on <a> to make image      -->
-  <!-- span 2 columns.                                -->
-  <!-- ============================================== -->
-  <section class="grid-section">
-    <div class="image-grid">
-        <a href="#vid1" class="span-full">
-            <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/Fueltv-6.jpg">
-                <source src="images/Fueltv-6.mp4" type="video/mp4" />
-            </video>
-        </a>
-        <a href="#vid2" class="span-full">
-            <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/Fueltv-7.jpg">
-                <source src="images/Fueltv-7.mp4" type="video/mp4" />
-            </video>
-        </a>
-        <a href="#vid3" class="span-full">
-            <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/Fueltv-8.jpg">
-                <source src="images/Fueltv-8.mp4" type="video/mp4" />
-            </video>
-        </a>
-
-      <a href="#img1" >
-        <img loading="lazy" decoding="async" src="images/Fueltv-1.jpg" alt="Image 1" />
-      </a>
-
-      <a href="#img2" class="span-two">
-        <img loading="lazy" decoding="async" src="images/Fueltv-2.jpg" alt="Image 2" />
-      </a>
-
-      <a href="#img3">
-        <img loading="lazy" decoding="async" src="images/Fueltv-3.jpg" alt="Image 3" />
-      </a>
-
-      <a href="#img4">
-        <img loading="lazy" decoding="async" src="images/Fueltv-4.jpg" alt="Image 4" />
-      </a>
-
-      <a href="#img5">
-        <img loading="lazy" decoding="async" src="images/Fueltv-5.jpg" alt="Image 5" />
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ============================================== -->
-  <!-- BACK TO TOP                                    -->
-  <!-- ============================================== -->
-  <div class="back-to-top">
-    <a href="#top" class="back-to-top-btn">
-      <span class="arrow">↑</span>
-      <span>Back to top</span>
-    </a>
-  </div>
-
-  <!-- ============================================== -->
-  <!-- LIGHTBOX OVERLAYS (one per image)              -->
-  <!-- Pure CSS using :target                         -->
-  <!-- ============================================== -->
-   <div id="vid1" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/Fueltv-6.jpg">
-            <source src="images/Fueltv-6.mp4" type="video/mp4" />
-        </video>
-    </div>
-    <div id="vid2" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/Fueltv-7.jpg">
-            <source src="images/Fueltv-7.mp4" type="video/mp4" />
-        </video>
-    </div>
-    <div id="vid3" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/Fueltv-8.jpg">
-            <source src="images/Fueltv-8.mp4" type="video/mp4" />
-        </video>
-    </div>
-  <div id="img1" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Fueltv-1.jpg" alt="Image 1 fullscreen" />
-  </div>
-  <div id="img2" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Fueltv-2.jpg" alt="Image 2 fullscreen" />
-  </div>
-  <div id="img3" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Fueltv-3.jpg" alt="Image 3 fullscreen" />
-  </div>
-  <div id="img4" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Fueltv-4.jpg" alt="Image 4 fullscreen" />
-  </div>
-  <div id="img5" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Fueltv-5.jpg" alt="Image 5 fullscreen" />
-  </div>
-
-  <script src="js-project.js"></script>
-  <script src="js-lazy-video.js" defer></script>
+  <script src="js-case.js"></script>
 </body>
 </html>

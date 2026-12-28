@@ -1,185 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accidental Launch — Vasco R. Cunha</title>
+  <meta name="description" content="When the U.S. National Security Advisor accidentally added a journalist to a classified Signal group chat, the scandal went global. SÁBADO turned the…">
+  <meta property="og:title" content="Accidental Launch — Vasco R. Cunha">
+  <meta property="og:description" content="When the U.S. National Security Advisor accidentally added a journalist to a classified Signal group chat, the scandal went global. SÁBADO turned the…">
+  <meta property="og:image" content="https://www.vascorcunha.org/images/posters/Accidentallaunch-Loop.jpg">
   <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles-project.css" />
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles-case.css">
 </head>
-<body id="top">
+<body>
+  <main class="case">
 
-  <!-- ============================================== -->
-  <!-- HEADER (logo only, scrolls away with the page) -->
-  <!-- ============================================== -->
-  <header class="topbar">
-    <a href="vascorcunha-home.html" class="logo" aria-label="Home">
-  <img src="images/Logo-White.svg" alt="Logo" />
-</a>
-    <!-- Replace the "V" above with an <img> later, e.g.:
-         <a href="index.html" class="logo"><img loading="lazy" decoding="async" src="logo.svg" alt="Logo"></a> -->
-  </header>
+    <!-- BIG IMAGE (filled in by js-case.js from the thumbnails below) -->
+    <section class="stage" aria-label="Project images">
+      <button type="button" class="stage__close" data-do="zoom">Close</button>
+    </section>
 
-  <!-- ============================================== -->
-  <!-- HERO: full-screen image, gradient, headline    -->
-  <!-- ============================================== -->
-  <section class="hero">
-    <!-- Replace the file paths below with your own media.
-         The browser uses the FIRST source it understands, so put
-         the smaller WebM first and MP4 as the fallback.
-         The poster image shows while the video loads. -->
-    <video
-      class="hero-bg"
-      autoplay
-      loop
-      muted
-      playsinline poster="images/posters/Accidentallaunch-Loop.jpg">
-      <source src="images/Accidentallaunch-Loop.mp4"  type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
+    <section class="info">
+      <div class="info__top">
+        <a class="back" href="index.html#creative"><span class="tri tri--left"></span>Go back</a>
+        <a class="logo" href="index.html" aria-label="Home"><img src="images/Logo-Black.svg" alt="V"></a>
+      </div>
 
-    <div class="hero-content">
-      <div class="hero-text">
-        <div class="hero-award silver">SILVER AT CCP 2025</div>
-        <h1 class="hero-headline">ACCIDENTAL LAUNCH</h1>
-        <div class="hero-meta">
-          <span class="hero-tag">SÁBADO</span>
-          <span class="hero-year">2025</span>
+      <div class="info__main">
+        <div>
+          <h1 class="title">ACCIDENTAL LAUNCH</h1>
+          <div class="meta">
+            <span>SÁBADO</span>
+            <span class="award">SILVER AT CCP 2025</span>
+            <span>2025</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================== -->
-  <!-- PROJECT INFO: two columns                      -->
-  <!-- Left  = description (left-aligned)             -->
-  <!-- Right = PDF link + credits (right-aligned)     -->
-  <!-- On mobile, right column appears first.         -->
-  <!-- ============================================== -->
-  <section class="project-info">
-    <div class="info-container">
-
-      <div class="info-left">
-        <p>
-          When the U.S. National Security Advisor accidentally added a journalist to a classified Signal group chat, the scandal went global. SÁBADO turned the moment into a campaign.
-        </p>
-        <p>
-          Riding the viral controversy, the Portuguese magazine officially launched its WhatsApp channel by recreating the infamous leaked screenshot, this time, extending the invite to readers.
-        </p>
-        <p>
-            The Line: "Until you're added to this chat, know everything on SÁBADO's."
-        </p>
-        <p>
-            From that central image, a series of themed chats expanded across major global topics: Trump, Gaza, Ukraine, Peace & Love; each with bespoke backgrounds and recognisable public figures, turning news into conversation.
-        </p>
-        <p>
-            The Result: A bold, culturally sharp campaign that flipped a diplomatic blunder into a launch moment, positioning SÁBADO as the outlet where real conversations happen, and everyone's invited.
-        </p>
-      </div>
-
-      <div class="info-right">
-        <div class="credits">
-          <p>Art Direction - Vasco R. Cunha</p>
-          <p>Copywriter - Manuel Stock</p>
+        <!-- IMAGES: one line each. href = file, data-s = seconds on screen -->
+        <div class="thumbs">
+          <a class="thumb" href="images/Accidentallaunch-Loop.mp4" data-s="5" data-alt="Accidental Launch, image 1" data-poster="images/posters/Accidentallaunch-Loop.jpg" aria-label="Show image 1"><img src="images/thumbs/Accidentallaunch-Loop.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-Board.webp" data-s="5" data-alt="Accidental Launch, image 2" aria-label="Show image 2"><img src="images/thumbs/Accidentallaunch-Board.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-1.webp" data-s="5" data-alt="Accidental Launch, image 3" aria-label="Show image 3"><img src="images/thumbs/Accidentallaunch-1.jpg" alt="" width="116" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-2.webp" data-s="5" data-alt="Accidental Launch, image 4" aria-label="Show image 4"><img src="images/thumbs/Accidentallaunch-2.jpg" alt="" width="116" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-3.webp" data-s="5" data-alt="Accidental Launch, image 5" aria-label="Show image 5"><img src="images/thumbs/Accidentallaunch-3.jpg" alt="" width="116" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-4.webp" data-s="5" data-alt="Accidental Launch, image 6" aria-label="Show image 6"><img src="images/thumbs/Accidentallaunch-4.jpg" alt="" width="116" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-5.webp" data-s="5" data-alt="Accidental Launch, image 7" aria-label="Show image 7"><img src="images/thumbs/Accidentallaunch-5.jpg" alt="" width="116" height="144"></a>
+          <a class="thumb" href="images/Accidentallaunch-6.webp" data-s="5" data-alt="Accidental Launch, image 8" aria-label="Show image 8"><img src="images/thumbs/Accidentallaunch-6.jpg" alt="" width="116" height="144"></a>
         </div>
+        <div class="controls">
+          <span class="count"></span>
+          <button type="button" data-do="play">Pause</button>
+          <button type="button" data-do="zoom">Full screen</button>
+          <button type="button" data-do="sound" hidden>Sound on</button>
+        </div>
+
+        <div class="text">
+          <p>When the U.S. National Security Advisor accidentally added a journalist to a classified Signal group chat, the scandal went global. SÁBADO turned the moment into a campaign.</p>
+          <p>Riding the viral controversy, the Portuguese magazine officially launched its WhatsApp channel by recreating the infamous leaked screenshot, this time, extending the invite to readers.</p>
+          <p>The Line: "Until you're added to this chat, know everything on SÁBADO's."</p>
+          <p>From that central image, a series of themed chats expanded across major global topics: Trump, Gaza, Ukraine, Peace & Love; each with bespoke backgrounds and recognisable public figures, turning news into conversation.</p>
+          <p>The Result: A bold, culturally sharp campaign that flipped a diplomatic blunder into a launch moment, positioning SÁBADO as the outlet where real conversations happen, and everyone's invited.</p>
+        </div>
+
+        <dl class="credits">
+          <div><dt>Art Direction</dt><dd>Vasco R. Cunha</dd></div>
+          <div><dt>Copywriter</dt><dd>Manuel Stock</dd></div>
+        </dl>
       </div>
 
-    </div>
-  </section>
+      <nav class="more" aria-label="Other projects">
+        <a href="vascorcunha-bestoutdoor.html"><span class="tri tri--left"></span>Best Outdoor</a>
+        <a href="vascorcunha-lifesavingcup.html">Life-Saving Cup<span class="tri tri--right"></span></a>
+      </nav>
+    </section>
+  </main>
 
-  <!-- ============================================== -->
-  <!-- IMAGE GRID                                     -->
-  <!-- Add class="span-two" on <a> to make image      -->
-  <!-- span 2 columns.                                -->
-  <!-- ============================================== -->
-  <section class="grid-section">
-    <div class="image-grid">
-
-      <a href="#img1" class="span-two">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-Board.webp" alt="Image 1" />
-      </a>
-
-      <a href="#img2">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-1.webp" alt="Image 2" />
-      </a>
-
-      <a href="#img2">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-2.webp" alt="Image 3" />
-      </a>
-
-      <a href="#img3">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-3.webp" alt="Image 4" />
-      </a>
-
-      <a href="#img4">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-4.webp" alt="Image 5" />
-      </a>
-
-      <a href="#img5">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-5.webp" alt="Image 6" />
-      </a>
-
-      <a href="#img6">
-        <img loading="lazy" decoding="async" src="images/Accidentallaunch-6.webp" alt="Image 7" />
-      </a>
-        <a href="#vid1" class="span-two">
-            <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/Accidentallaunch-Loop.jpg">
-                <source src="images/Accidentallaunch-Loop.mp4" type="video/mp4" />
-            </video>
-        </a>
-    </div>
-  </section>
-
-  <!-- ============================================== -->
-  <!-- BACK TO TOP                                    -->
-  <!-- ============================================== -->
-  <div class="back-to-top">
-    <a href="#top" class="back-to-top-btn">
-      <span class="arrow">↑</span>
-      <span>Back to top</span>
-    </a>
-  </div>
-
-  <!-- ============================================== -->
-  <!-- LIGHTBOX OVERLAYS (one per image)              -->
-  <!-- Pure CSS using :target                         -->
-  <!-- ============================================== -->
-  <div id="img1" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-Board.webp" alt="Image 1 fullscreen" />
-  </div>
-  <div id="img2" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-1.webp" alt="Image 2 fullscreen" />
-  </div>
-  <div id="img3" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-2.webp" alt="Image 3 fullscreen" />
-  </div>
-  <div id="img4" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-3.webp" alt="Image 4 fullscreen" />
-  </div>
-  <div id="img5" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-4.webp" alt="Image 5 fullscreen" />
-  </div>
-  <div id="img6" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-5.webp" alt="Image 6 fullscreen" />
-  </div>
-  <div id="img7" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/Accidentallaunch-6.webp" alt="Image 7 fullscreen" />
-  </div>
-  <div id="vid1" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/Accidentallaunch-Loop.jpg">
-            <source src="images/Accidentallaunch-Loop.mp4" type="video/mp4" />
-        </video>
-    </div>
-
-  <script src="js-project.js"></script>
-  <script src="js-lazy-video.js" defer></script>
+  <script src="js-case.js"></script>
 </body>
 </html>

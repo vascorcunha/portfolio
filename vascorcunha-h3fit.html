@@ -1,143 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>H3 Fit — Vasco R. Cunha</title>
+  <meta name="description" content="As part of the launch of the new, fresher, and healthier burger, we wanted to show consumers that it was the perfect choice for a summer-ready body. While…">
+  <meta property="og:title" content="H3 Fit — Vasco R. Cunha">
+  <meta property="og:description" content="As part of the launch of the new, fresher, and healthier burger, we wanted to show consumers that it was the perfect choice for a summer-ready body. While…">
+  <meta property="og:image" content="https://www.vascorcunha.org/images/h3fit-5.jpg">
   <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles-project.css" />
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles-case.css">
 </head>
-<body id="top">
+<body>
+  <main class="case">
 
-  <!-- ============================================== -->
-  <!-- HEADER (logo only, scrolls away with the page) -->
-  <!-- ============================================== -->
-  <header class="topbar">
-    <a href="index.html" class="logo" aria-label="Home">
-  <img src="images/Logo-White.svg" alt="Logo" />
-</a>
-    <!-- Replace the "V" above with an <img> later, e.g.:
-         <a href="index.html" class="logo"><img loading="lazy" decoding="async" src="logo.svg" alt="Logo"></a> -->
-  </header>
+    <!-- BIG IMAGE (filled in by js-case.js from the thumbnails below) -->
+    <section class="stage" aria-label="Project images">
+      <button type="button" class="stage__close" data-do="zoom">Close</button>
+    </section>
 
-  <!-- ============================================== -->
-  <!-- HERO: full-screen image, gradient, headline    -->
-  <!-- ============================================== -->
-  <section class="hero">
-    <!-- Replace the file paths below with your own media.
-         The browser uses the FIRST source it understands, so put
-         the smaller WebM first and MP4 as the fallback.
-         The poster image shows while the video loads. -->
-    <img loading="lazy" decoding="async" class="hero-bg" src="images/h3fit-5.jpg" alt="Hero image" />
-    <div class="hero-overlay"></div>
+    <section class="info">
+      <div class="info__top">
+        <a class="back" href="index.html#creative"><span class="tri tri--left"></span>Go back</a>
+        <a class="logo" href="index.html" aria-label="Home"><img src="images/Logo-Black.svg" alt="V"></a>
+      </div>
 
-    <div class="hero-content">
-      <div class="hero-text">
-        <h1 class="hero-headline">H3 FIT</h1>
-        <div class="hero-meta">
-          <span class="hero-tag">H3</span>
-          <span class="hero-year">2025</span>
+      <div class="info__main">
+        <div>
+          <h1 class="title">H3 FIT</h1>
+          <div class="meta">
+            <span>H3</span>
+            <span>2025</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================== -->
-  <!-- PROJECT INFO: two columns                      -->
-  <!-- Left  = description (left-aligned)             -->
-  <!-- Right = PDF link + credits (right-aligned)     -->
-  <!-- On mobile, right column appears first.         -->
-  <!-- ============================================== -->
-  <section class="project-info">
-    <div class="info-container">
-
-      <div class="info-left">
-        <p>
-          As part of the launch of the new, fresher, and healthier burger, we wanted to show consumers that it was the perfect choice for a summer-ready body. While promoting a healthy lifestyle across all communications and activations, we also created a playful launch video, turning the burgers themselves into part of the workout.
-        </p>
-      </div>
-
-      <div class="info-right">
-        <div class="credits">
-          <p>Art Direction - Vasco R. Cunha</p>
-          <p>Copywriter - Manuel Stock</p>
+        <!-- IMAGES: one line each. href = file, data-s = seconds on screen -->
+        <div class="thumbs">
+          <a class="thumb" href="images/h3fit-5.jpg" data-s="5" data-alt="H3 Fit, image 1" aria-label="Show image 1"><img src="images/thumbs/h3fit-5.jpg" alt="" width="256" height="144"></a>
+          <a class="thumb" href="images/h3fit-1.mp4" data-s="15" data-alt="H3 Fit, image 2" data-poster="images/posters/h3fit-1.jpg" data-sound="1" aria-label="Show image 2"><img src="images/thumbs/h3fit-1.jpg" alt="" width="81" height="144"></a>
+          <a class="thumb" href="images/h3fit-2.mp4" data-s="14.9" data-alt="H3 Fit, image 3" data-poster="images/posters/h3fit-2.jpg" data-sound="1" aria-label="Show image 3"><img src="images/thumbs/h3fit-2.jpg" alt="" width="81" height="144"></a>
+          <a class="thumb" href="images/h3fit-3.mp4" data-s="14.2" data-alt="H3 Fit, image 4" data-poster="images/posters/h3fit-3.jpg" data-sound="1" aria-label="Show image 4"><img src="images/thumbs/h3fit-3.jpg" alt="" width="81" height="144"></a>
+          <a class="thumb" href="images/h3fit-4.mp4" data-s="14.8" data-alt="H3 Fit, image 5" data-poster="images/posters/h3fit-4.jpg" data-sound="1" aria-label="Show image 5"><img src="images/thumbs/h3fit-4.jpg" alt="" width="81" height="144"></a>
         </div>
+        <div class="controls">
+          <span class="count"></span>
+          <button type="button" data-do="play">Pause</button>
+          <button type="button" data-do="zoom">Full screen</button>
+          <button type="button" data-do="sound" hidden>Sound on</button>
+        </div>
+
+        <div class="text">
+          <p>As part of the launch of the new, fresher, and healthier burger, we wanted to show consumers that it was the perfect choice for a summer-ready body. While promoting a healthy lifestyle across all communications and activations, we also created a playful launch video, turning the burgers themselves into part of the workout.</p>
+        </div>
+
+        <dl class="credits">
+          <div><dt>Art Direction</dt><dd>Vasco R. Cunha</dd></div>
+          <div><dt>Copywriter</dt><dd>Manuel Stock</dd></div>
+        </dl>
       </div>
 
-    </div>
-  </section>
+      <nav class="more" aria-label="Other projects">
+        <a href="vascorcunha-h3noponto.html"><span class="tri tri--left"></span>H3 No Ponto</a>
+        <a href="vascorcunha-bestoutdoor.html">Best Outdoor<span class="tri tri--right"></span></a>
+      </nav>
+    </section>
+  </main>
 
-  <!-- ============================================== -->
-  <!-- IMAGE GRID                                     -->
-  <!-- Add class="span-two" on <a> to make image      -->
-  <!-- span 2 columns.                                -->
-  <!-- ============================================== -->
-  <section class="grid-section">
-    <div class="image-grid">
-      <a href="#vid1" class="span-tall">
-        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-1.jpg">
-          <source src="images/h3fit-1.mp4" type="video/mp4" />
-        </video>
-      </a>
-      <a href="#vid2" class="span-tall">
-        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-2.jpg">
-          <source src="images/h3fit-2.mp4" type="video/mp4" />
-        </video>
-      </a>
-      <a href="#vid3" class="span-tall">
-        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-3.jpg">
-          <source src="images/h3fit-3.mp4" type="video/mp4" />
-        </video>
-      </a>
-      <a href="#vid4" class="span-tall">
-        <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/h3fit-4.jpg">
-          <source src="images/h3fit-4.mp4" type="video/mp4" />
-        </video>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ============================================== -->
-  <!-- BACK TO TOP                                    -->
-  <!-- ============================================== -->
-  <div class="back-to-top">
-    <a href="#top" class="back-to-top-btn">
-      <span class="arrow">↑</span>
-      <span>Back to top</span>
-    </a>
-  </div>
-
-  <!-- ============================================== -->
-  <!-- LIGHTBOX OVERLAYS (one per image)              -->
-  <!-- Pure CSS using :target                         -->
-  <!-- ============================================== -->
-   <div id="vid1" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/h3fit-1.jpg">
-            <source src="images/h3fit-1.mp4" type="video/mp4" />
-        </video>
-    </div>
-    <div id="vid2" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/h3fit-2.jpg">
-            <source src="images/h3fit-2.mp4" type="video/mp4" />
-        </video>
-    </div>
-    <div id="vid3" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/h3fit-3.jpg">
-            <source src="images/h3fit-3.mp4" type="video/mp4" />
-        </video>
-    </div>
-    <div id="vid4" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/h3fit-4.jpg">
-            <source src="images/h3fit-4.mp4" type="video/mp4" />
-        </video>
-    </div>
-
-  <script src="js-project.js"></script>
-  <script src="js-lazy-video.js" defer></script>
+  <script src="js-case.js"></script>
 </body>
 </html>

@@ -5,41 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Who Am I — Vasco R. Cunha</title>
   <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="fonts.css">
   <style>
-@font-face {
-  font-family: 'Damn';
-  src: url('fonts/DAMN.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PP Formula Condensed';
-  src: url('fonts/PPFormula-CondensedExtralight.otf') format('opentype');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PP Formula Condensed';
-  src: url('fonts/PPFormula-CondensedLightItalic.otf') format('opentype');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PP Formula Condensed';
-  src: url('fonts/PPFormula-CondensedBlack.otf') format('opentype');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -165,6 +133,7 @@
       text-decoration: none;
       transition: color 0.25s, transform 0.25s;
     }
+    .social-icons .icon { height: 1em; width: auto; fill: currentColor; display: block; }
     .social-icons a:hover { color: #555; transform: scale(1.1); }
 
     /* ════════════════════════════
@@ -247,34 +216,34 @@
     <!-- LEFT -->
     <div class="col col--left">
       <h1>Who am I</h1>
-      <p class="meta">I'm a 23-year-old Art Director / Creative with over 2 years of experience in the advertising world and more than 4 years running my own photography business.</p>
+      <p class="meta">I'm a 24-year-old Art Director / Creative with over 3 years of experience in the advertising world and more than 5 years running my own photography business.</p>
       <p class="meta">I love to work, to create, and to do as much as possible. I want to become the best at what I do, and I want to learn from and work with people who can help me reach my goal.</p>
     </div>
 
     <!-- CENTER -->
     <div class="col col--center">
       <img
-        src="https://static1.squarespace.com/static/67979e7bf6b3e437c1733abe/t/68ef98f1eef3fa0007f76a13/1760532721787/V-Profile.png"
+        src="images/profile.jpg"
         alt="Vasco R. Cunha"
         class="profile-img"
         loading="eager"
         fetchpriority="high"
-        width="600"
-        height="800">
+        width="700"
+        height="1036">
       <div class="btn-row">
-        <a href="https://static1.squarespace.com/static/67979e7bf6b3e437c1733abe/t/68f0feaa3a2e670a1b27aa49/1760624299053/CV+Vasco_2026.png"
-           class="resume-btn">Download CV</a>
+        <a href="files/Vasco-Ribeiro-da-Cunha-CV-2027.pdf"
+           class="resume-btn" download>Download CV</a>
         <a href="https://photowork.vascorcunha.org/" class="resume-btn">Photography portfolio</a>
       </div>
       <div class="social-icons">
         <a href="https://www.instagram.com/vascorcunha_photography/" target="_blank" aria-label="Photography Instagram">
-          <i class="fa-brands fa-instagram"></i>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/vasco-ribeiro-da-cunha" target="_blank" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin"></i>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
         </a>
         <a href="https://www.instagram.com/uncreative.eye/" target="_blank" aria-label="Creative Diary">
-          <i class="fa-solid fa-eye"></i>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 576 512"><!--! Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg>
         </a>
       </div>
     </div>
@@ -284,9 +253,10 @@
       <h1>Milestones</h1>
       <p class="meta">2026 — Shortlist — CCP — Open Brief</p>
       <p class="meta">2025 — Silver — CCP — Print and Outdoor</p>
+      <p class="meta">2025 — Shortlist — CCP — Print</p>
       <p class="meta">2025 — 3rd Place — Young Lions PT — Print and Outdoor</p>
       <p class="meta">2024 — Finalist — Young Lions PT — Print and Outdoor</p>
-      <p class="meta">250+ Photography Events Done</p>
+      <p class="meta">300+ Photography Events Done</p>
       <p class="meta">European Rugby Tournament SUB19 Official Photographer</p>
     </div>
 

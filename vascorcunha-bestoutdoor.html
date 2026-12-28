@@ -1,157 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Best Outdoor Network — Vasco R. Cunha</title>
+  <meta name="description" content="MOP, one of the biggest media agencies from Portugal, launched its new institutional campaign, “For the biggest brands, the best outdoor network,”…">
+  <meta property="og:title" content="Best Outdoor — Vasco R. Cunha">
+  <meta property="og:description" content="MOP, one of the biggest media agencies from Portugal, launched its new institutional campaign, “For the biggest brands, the best outdoor network,”…">
+  <meta property="og:image" content="https://www.vascorcunha.org/images/posters/BestOutdoorNetwork-1.jpg">
   <link rel="icon" href="images/Logo-Black.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles-project.css" />
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles-case.css">
 </head>
-<body id="top">
+<body>
+  <main class="case">
 
-  <!-- ============================================== -->
-  <!-- HEADER (logo only, scrolls away with the page) -->
-  <!-- ============================================== -->
-  <header class="topbar">
-    <a href="index.html" class="logo" aria-label="Home">
-  <img src="images/Logo-White.svg" alt="Logo" />
-</a>
-    <!-- Replace the "V" above with an <img> later, e.g.:
-         <a href="index.html" class="logo"><img loading="lazy" decoding="async" src="logo.svg" alt="Logo"></a> -->
-  </header>
+    <!-- BIG IMAGE (filled in by js-case.js from the thumbnails below) -->
+    <section class="stage" aria-label="Project images">
+      <button type="button" class="stage__close" data-do="zoom">Close</button>
+    </section>
 
-  <!-- ============================================== -->
-  <!-- HERO: full-screen image, gradient, headline    -->
-  <!-- ============================================== -->
-  <section class="hero">
-    <!-- Replace the file paths below with your own media.
-         The browser uses the FIRST source it understands, so put
-         the smaller WebM first and MP4 as the fallback.
-         The poster image shows while the video loads. -->
-    <video
-      class="hero-bg"
-      autoplay
-      loop
-      muted
-      playsinline poster="images/posters/BestOutdoorNetwork-1.jpg">
-      <source src="images/BestOutdoorNetwork-1.mp4"  type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
+    <section class="info">
+      <div class="info__top">
+        <a class="back" href="index.html#creative"><span class="tri tri--left"></span>Go back</a>
+        <a class="logo" href="index.html" aria-label="Home"><img src="images/Logo-Black.svg" alt="V"></a>
+      </div>
 
-    <div class="hero-content">
-      <div class="hero-text">
-        <h1 class="hero-headline">BEST OUTDOOR NETWORK</h1>
-        <div class="hero-meta">
-          <span class="hero-tag">MOP</span>
-          <span class="hero-year">2025</span>
+      <div class="info__main">
+        <div>
+          <h1 class="title">BEST OUTDOOR NETWORK</h1>
+          <div class="meta">
+            <span>MOP</span>
+            <span>2025</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============================================== -->
-  <!-- PROJECT INFO: two columns                      -->
-  <!-- Left  = description (left-aligned)             -->
-  <!-- Right = PDF link + credits (right-aligned)     -->
-  <!-- On mobile, right column appears first.         -->
-  <!-- ============================================== -->
-  <section class="project-info">
-    <div class="info-container">
-
-      <div class="info-left">
-        <p>
-          MOP, one of the biggest media agencies from Portugal, launched its new institutional campaign, “For the biggest brands, the best outdoor network,” highlighting its position as Portugal’s leading outdoor advertising network. The campaign celebrates MOP’s long-standing partnerships with top national brands across multiple sectors, emphasizing the trust and collaboration that have driven its growth.
-        </p>
-        <p>
-          All of this while playing the game, "Guess the brand".
-        </p>
-        <p>
-            The campaign spans TV, digital, print, and MOP’s own outdoor media, showcasing the network’s ability to tackle any creative or strategic challenge in out-of-home advertising. It also highlights MOP’s innovation in product offerings, digital investment, and audience-focused planning, reflecting its commitment to delivering flexible, professional, and impactful solutions for clients.
-        </p>
-      </div>
-
-      <div class="info-right">
-        <div class="credits">
-          <p>Creative Director - João Miquelina</p>
-          <p>Creative Director - Diogo Stilwell</p>
-          <p>Art Direction - Vasco R. Cunha</p>
-          <p>Copywriter - Manuel Stock</p>
+        <!-- IMAGES: one line each. href = file, data-s = seconds on screen -->
+        <div class="thumbs">
+          <a class="thumb" href="images/BestOutdoorNetwork-1.mp4" data-s="10.0" data-alt="Best Outdoor, image 1" data-poster="images/posters/BestOutdoorNetwork-1.jpg" data-sound="1" aria-label="Show image 1"><img src="images/thumbs/BestOutdoorNetwork-1.jpg" alt="" width="115" height="144"></a>
+          <a class="thumb" href="images/BestOutdoorNetwork-2.jpg" data-s="5" data-alt="Best Outdoor, image 2" aria-label="Show image 2"><img src="images/thumbs/BestOutdoorNetwork-2.jpg" alt="" width="115" height="144"></a>
+          <a class="thumb" href="images/BestOutdoorNetwork-3.jpg" data-s="5" data-alt="Best Outdoor, image 3" aria-label="Show image 3"><img src="images/thumbs/BestOutdoorNetwork-3.jpg" alt="" width="115" height="144"></a>
+          <a class="thumb" href="images/BestOutdoorNetwork-4.jpg" data-s="5" data-alt="Best Outdoor, image 4" aria-label="Show image 4"><img src="images/thumbs/BestOutdoorNetwork-4.jpg" alt="" width="115" height="144"></a>
+          <a class="thumb" href="images/BestOutdoorNetwork-5.jpg" data-s="5" data-alt="Best Outdoor, image 5" aria-label="Show image 5"><img src="images/thumbs/BestOutdoorNetwork-5.jpg" alt="" width="204" height="144"></a>
         </div>
+        <div class="controls">
+          <span class="count"></span>
+          <button type="button" data-do="play">Pause</button>
+          <button type="button" data-do="zoom">Full screen</button>
+          <button type="button" data-do="sound" hidden>Sound on</button>
+        </div>
+
+        <div class="text">
+          <p>MOP, one of the biggest media agencies from Portugal, launched its new institutional campaign, “For the biggest brands, the best outdoor network,” highlighting its position as Portugal’s leading outdoor advertising network. The campaign celebrates MOP’s long-standing partnerships with top national brands across multiple sectors, emphasizing the trust and collaboration that have driven its growth.</p>
+          <p>All of this while playing the game, "Guess the brand".</p>
+          <p>The campaign spans TV, digital, print, and MOP’s own outdoor media, showcasing the network’s ability to tackle any creative or strategic challenge in out-of-home advertising. It also highlights MOP’s innovation in product offerings, digital investment, and audience-focused planning, reflecting its commitment to delivering flexible, professional, and impactful solutions for clients.</p>
+        </div>
+
+        <dl class="credits">
+          <div><dt>Creative Director</dt><dd>João Miquelina</dd></div>
+          <div><dt>Creative Director</dt><dd>Diogo Stilwell</dd></div>
+          <div><dt>Art Direction</dt><dd>Vasco R. Cunha</dd></div>
+          <div><dt>Copywriter</dt><dd>Manuel Stock</dd></div>
+        </dl>
       </div>
 
-    </div>
-  </section>
+      <nav class="more" aria-label="Other projects">
+        <a href="vascorcunha-h3fit.html"><span class="tri tri--left"></span>H3 Fit</a>
+        <a href="vascorcunha-accidentallaunch.html">Accidental Launch<span class="tri tri--right"></span></a>
+      </nav>
+    </section>
+  </main>
 
-  <!-- ============================================== -->
-  <!-- IMAGE GRID                                     -->
-  <!-- Add class="span-two" on <a> to make image      -->
-  <!-- span 2 columns.                                -->
-  <!-- ============================================== -->
-  <section class="grid-section">
-    <div class="image-grid">
-        <a href="#vid1">
-            <video data-autoplay loop muted playsinline preload="metadata" poster="images/posters/BestOutdoorNetwork-1.jpg">
-                <source src="images/BestOutdoorNetwork-1.mp4" type="video/mp4" />
-            </video>
-        </a>
-
-      <a href="#img1" >
-        <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-2.jpg" alt="Image 1" />
-      </a>
-
-      <a href="#img3">
-        <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-3.jpg" alt="Image 3" />
-      </a>
-
-      <a href="#img4">
-        <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-4.jpg" alt="Image 4" />
-      </a>
-
-      <a href="#img5" class="span-two">
-        <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-5.jpg" alt="Image 5" />
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ============================================== -->
-  <!-- BACK TO TOP                                    -->
-  <!-- ============================================== -->
-  <div class="back-to-top">
-    <a href="#top" class="back-to-top-btn">
-      <span class="arrow">↑</span>
-      <span>Back to top</span>
-    </a>
-  </div>
-
-  <!-- ============================================== -->
-  <!-- LIGHTBOX OVERLAYS (one per image)              -->
-  <!-- Pure CSS using :target                         -->
-  <!-- ============================================== -->
-   <div id="vid1" class="popup-overlay">
-        <a href="#" class="close-btn" aria-label="Close">✕</a>
-        <video controls playsinline preload="none" poster="images/posters/BestOutdoorNetwork-1.jpg">
-            <source src="images/BestOutdoorNetwork-1.mp4" type="video/mp4" />
-        </video>
-    </div>
-  <div id="img1" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-2.jpg" alt="Image 1 fullscreen" />
-  </div>
-  <div id="img2" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-3.jpg" alt="Image 2 fullscreen" />
-  </div>
-  <div id="img3" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-4.jpg" alt="Image 3 fullscreen" />
-  </div>
-  <div id="img4" class="popup-overlay">
-    <a href="#" class="close-btn" aria-label="Close">✕</a>
-    <img loading="lazy" decoding="async" src="images/BestOutdoorNetwork-5.jpg" alt="Image 4 fullscreen" />
-  </div>
-
-  <script src="js-project.js"></script>
-  <script src="js-lazy-video.js" defer></script>
+  <script src="js-case.js"></script>
 </body>
 </html>

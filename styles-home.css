@@ -1,38 +1,3 @@
-/* ================================================================
-   FONTS
-   ================================================================ */
-@font-face {
-  font-family: 'Damn';
-  src: url('fonts/DAMN.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PP Formula Condensed';
-  src: url('fonts/PPFormula-CondensedExtralight.otf') format('opentype');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PP Formula Condensed';
-  src: url('fonts/PPFormula-CondensedLightItalic.otf') format('opentype');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PP Formula Condensed';
-  src: url('fonts/PPFormula-CondensedBlack.otf') format('opentype');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 h1, h2, h3, h4, h5, h6 {
   font-weight: normal;
   margin: 0;
@@ -127,6 +92,12 @@ header,
   to { opacity: 0; visibility: hidden; }
 }
 
+/* The sentence is only for phones: on a computer there is nothing to wait for */
+@media (min-width: 769px) {
+  .loading-screen { animation: fadeOut 0.4s ease 0.3s forwards; }
+  .loading-screen__text { display: none; }
+}
+
 @media (max-width: 768px) {
   .loading-screen {
     font-size: 4vw;
@@ -189,11 +160,11 @@ body[data-state="home"] .menu-block {
   }
 
   body[data-state="creative"] .menu-block {
-    transform: translateY(80%);
+    transform: translateY(calc(50% + 36vh));   /* only "Creative" stays, at the bottom */
   }
 
   body[data-state="photography"] .menu-block {
-    transform: translateY(-50%);
+    transform: translateY(calc(-50% - 32vh));  /* only "Photography" stays, at the top */
   }
 
   body[data-state="home"] .menu-block {
@@ -315,6 +286,26 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
   opacity: 0.5;
 }
 
+/* The arrows give two small pushes outwards every few seconds, so it is
+   clear there is something to open on each side. */
+.menu-block::before { animation: arrow-nudge-left 4s ease-in-out 1.5s infinite; }
+.menu-block::after  { animation: arrow-nudge-right 4s ease-in-out 1.5s infinite; }
+
+@keyframes arrow-nudge-left {
+  0%, 24%, 100% { translate: 0 0; }
+  6%, 18%       { translate: -10px 0; }
+  12%           { translate: -2px 0; }
+}
+@keyframes arrow-nudge-right {
+  0%, 24%, 100% { translate: 0 0; }
+  6%, 18%       { translate: 10px 0; }
+  12%           { translate: 2px 0; }
+}
+
+/* Section open: its arrow turns around and points the way back */
+body[data-state="creative"] .menu-block::before,
+body[data-state="photography"] .menu-block::after { rotate: 180deg; }
+
 /* Mobile: arrows on top/bottom */
 @media (max-width: 768px) {
   .menu-block::before,
@@ -336,6 +327,17 @@ body[data-state="photography"] .menu-word--photography .menu-word__action--back 
     top: auto;
     border-top-color: #000;
     border-left-color: transparent;
+  }
+
+  @keyframes arrow-nudge-left {
+    0%, 24%, 100% { translate: 0 0; }
+    6%, 18%       { translate: 0 -10px; }
+    12%           { translate: 0 -2px; }
+  }
+  @keyframes arrow-nudge-right {
+    0%, 24%, 100% { translate: 0 0; }
+    6%, 18%       { translate: 0 10px; }
+    12%           { translate: 0 2px; }
   }
 
   .arrow-label {
@@ -455,53 +457,15 @@ body[data-state="creative"] .menu-creative-grid {
   display: none;
 }
 
-/* White hover overlay */
-.menu-creative-grid .creative-img-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.82);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 1;
-}
+/* The name is always under the image. On hover the image stays clear and
+   the others step back. */
+.menu-creative-grid .creative-hover-text { display: none; }
+.menu-creative-grid .creative-img-wrap { transition: opacity 0.3s ease; }
 
-.menu-creative-grid a:hover .creative-img-wrap::before,
-.menu-creative-grid a:focus-visible .creative-img-wrap::before {
-  opacity: 1;
-}
-
-/* Hover text overlay */
-.menu-creative-grid .creative-hover-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 8px;
-  font-family: 'PP Formula Condensed', sans-serif;
-  font-weight: 200;
-  font-size: 13px;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1.4;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.menu-creative-grid a:hover .creative-hover-text,
-.menu-creative-grid a:focus-visible .creative-hover-text {
-  opacity: 1;
-}
-
-/* No caption on desktop */
-.menu-creative-grid .photo-caption {
-  display: none;
+@media (hover: hover) {
+  .menu-creative-grid:has(a:hover) a:not(:hover) .creative-img-wrap { opacity: 0.35; }
+  .menu-creative-grid a:hover .photo-caption { opacity: 1; }
+  .menu-creative-grid a:hover .caption-arrow { transform: translateX(3px); }
 }
 
 /* MOBILE creative grid — behaves like photography grid */
@@ -511,8 +475,8 @@ body[data-state="creative"] .menu-creative-grid {
     left: 0;
     right: 0;
     width: 100%;
-    height: 55vh;
-    padding: 3px 3px 15.5vh 3px;
+    height: 77vh;
+    padding: 3px;
     grid-template-columns: repeat(2, 1fr);
     transition: top 0.8s ease;
   }
@@ -532,11 +496,6 @@ body[data-state="creative"] .menu-creative-grid {
     width: 100%;
     height: auto;
     object-fit: cover;
-  }
-
-  .menu-creative-grid .creative-img-wrap::before,
-  .menu-creative-grid .creative-hover-text {
-    display: none;
   }
 
   .menu-creative-grid .photo-caption {
@@ -670,15 +629,8 @@ body[data-state="photography"] .menu-photography-grid {
 /* ================================================================
    MOBILE PHOTOGRAPHY GRID
    ================================================================
-   👉 ADJUST THE PANEL HEIGHT HERE
-   The panel slides up from the bottom. Two values control the
-   visible area:
-     - height          : total panel height
-     - padding-bottom  : empty space reserved at the bottom of the
-                         panel for the menu words below it
-   So the actual scrollable/visible image area = height − padding-bottom.
-   The original 20vh / 15.5vh combo left only ~4.5vh of usable
-   space, which is why the panel looked nearly empty.
+   The panel slides up from the bottom and stops under the word
+   "Photography". Change its height below.
    ================================================================ */
 @media (max-width: 768px) {
   .menu-photography-grid {
@@ -687,8 +639,9 @@ body[data-state="photography"] .menu-photography-grid {
     left: 0;
     right: 0;
     width: 100%;
-    height: 45vh;                       /* ← total panel height */
-    padding: 3px 3px 15.5vh 3px;        /* ← bottom padding reserves room for menu words */
+    height: 79vh;                       /* ← total panel height */
+    padding: 3px;
+    align-content: start;               /* centred, the first row was cut off with no way to reach it */
     grid-template-columns: repeat(2, 1fr);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -722,3 +675,8 @@ body[data-state="photography"] .menu-photography-grid {
     font-size: 11px;
   }
 }
+
+/* Coming back from a project: the section is already open, no slide */
+.no-slide .menu-block,
+.no-slide .menu-creative-grid,
+.no-slide .menu-photography-grid { transition: none !important; }

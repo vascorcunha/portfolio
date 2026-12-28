@@ -1,0 +1,252 @@
+/* ==================================================================
+   PROJECT PAGE
+   Big image on the left, information on the right.
+   The chosen thumbnail wears the frame of the V logo. The frame draws
+   itself while the image is up: when it closes, the next image comes.
+   ================================================================== */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --stage: #fff;      /* behind the big image */
+  --edge: 28px;
+  --thumb: 68px;      /* thumbnail height */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'PP Formula Condensed', system-ui, sans-serif;
+  font-weight: 200;
+}
+
+h1, p, ul { margin: 0; padding: 0; font-weight: inherit; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { background: none; border: 0; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* ---------- Layout ---------- */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ---------- Big image ---------- */
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--stage);
+  touch-action: pan-y;
+}
+.stage__media {
+  position: absolute;
+  inset: var(--edge);
+  width: calc(100% - 2 * var(--edge));
+  height: calc(100% - 2 * var(--edge));
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.stage__close {
+  display: none;
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  z-index: 2;
+  padding: 12px 18px;
+  background: #000;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Full screen: the same image, over everything */
+.is-zoomed { overflow: hidden; }
+.is-zoomed .stage { position: fixed; inset: 0; z-index: 20; }
+.is-zoomed .stage__close { display: block; }
+.is-zoomed .stage__media { cursor: zoom-out; }
+
+/* ---------- Information ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  padding: var(--edge) calc(var(--edge) + 12px) var(--edge) 20px;
+  overflow-y: auto;
+}
+.info__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.back {
+  padding: 6px 12px 6px 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tri {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+}
+.tri--left  { border-left-width: 0;  border-right-color: currentColor; }
+.tri--right { border-right-width: 0; border-left-color: currentColor; }
+.back .tri { margin-right: 10px; }
+.logo img { display: block; height: 64px; }
+
+.info__main { margin: auto 0; display: flex; flex-direction: column; gap: 22px; }
+
+.title {
+  font-family: 'Damn', Helvetica, sans-serif;
+  font-weight: normal;
+  font-size: 5vw;               /* js-case.js grows it to fill the column */
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 5px solid;        /* the heavy line of the CV */
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.award { padding: 1px 9px 0; background: #000; color: #fff; }
+
+/* ---------- Thumbnails ---------- */
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 6px;
+  margin-left: -6px;
+}
+.thumb { position: relative; display: block; height: var(--thumb); flex: none; }
+.thumb img { display: block; height: 100%; width: auto; opacity: 0.45; transition: opacity 0.2s ease; }
+.thumb:hover img, .thumb.is-on img { opacity: 1; }
+.thumb svg {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  pointer-events: none;
+  display: none;
+}
+.thumb.is-on svg { display: block; }
+.thumb rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.is-playing .thumb.is-timing rect { animation: frame var(--slot, 5s) linear both; }
+@keyframes frame { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.is-held .thumb rect { animation-play-state: paused !important; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.controls button { padding: 8px 0; }
+.controls button:hover, .back:hover { opacity: 0.5; }
+.count { font-variant-numeric: tabular-nums; min-width: 4.2em; }
+.controls [hidden] { display: none; }
+
+/* ---------- Text ---------- */
+.text { font-size: 1.06rem; line-height: 1.5; max-width: 62ch; }
+.text p + p, .text p + ul, .text ul + p { margin-top: 0.75em; }
+.credits { margin: 0; font-size: 1.06rem; line-height: 1.5; border-bottom: 1px solid; }
+.credits div { display: grid; grid-template-columns: 2fr 3fr; border-top: 1px solid; }
+.credits dt, .credits dd { margin: 0; padding: 4px 0; }
+.pdfs { display: flex; flex-wrap: wrap; gap: 10px; }
+.pdfs a {
+  padding: 0.7em 1.4em;
+  background: #000;
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pdfs a:hover { opacity: 0.75; }
+
+/* ---------- Previous / next project ---------- */
+.more {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: 'Damn', Helvetica, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: sticky;             /* always in sight, even with a long text */
+  bottom: calc(-1 * var(--edge));
+  margin-bottom: calc(-1 * var(--edge));
+  padding: 10px 0 18px;
+  background: var(--paper);
+}
+.more::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 100%;
+  background: linear-gradient(to top, var(--paper), transparent);
+  pointer-events: none;
+}
+.more a { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.more a:last-child { text-align: right; }
+.more a:hover { opacity: 0.5; }
+.more .tri--right { animation: nudge-right 3.6s ease-in-out infinite; }
+@keyframes nudge-right {
+  0%, 70%, 100% { transform: none; }
+  78%, 92% { transform: translateX(6px); }
+  85% { transform: translateX(1px); }
+}
+
+/* ---------- Phone and narrow windows ---------- */
+@media (max-width: 900px) {
+  :root { --edge: 14px; --thumb: 60px; }
+  .case { display: block; height: auto; }
+  .stage { height: 58vh; height: 58svh; margin-top: 74px; }
+  .stage__media { inset: 0 var(--edge); height: 100%; }
+  .is-zoomed .stage { height: auto; margin: 0; }
+  .info { display: block; padding: 0 18px 32px; overflow: visible; }
+  .info__top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 74px;
+    padding: 0 18px;
+    align-items: center;
+  }
+  .back { padding: 14px 14px 14px 0; }
+  .logo img { height: 48px; }
+  .info__main { display: flex; gap: 18px; }
+  .thumbs {
+    order: -2;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 6px -18px 0;
+    padding: 8px 20px;
+    scrollbar-width: none;
+  }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .controls { order: -1; margin-top: -14px; }
+  .controls button { padding: 12px 0; }
+  .text, .credits { font-size: 1.15rem; }
+  .more { position: static; margin: 36px 0 0; font-size: 1.35rem; }
+  .more::before { display: none; }
+}

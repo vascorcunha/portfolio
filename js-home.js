@@ -108,7 +108,8 @@
     if (action === 'open') {
       e.preventDefault();
       const target = trigger.getAttribute('data-target');
-      setState(target);
+      // The arrow of the open section closes it again
+      setState(body.getAttribute('data-state') === target ? 'home' : target);
     }
   });
 
@@ -322,5 +323,24 @@
   /* ----------------------------------------------------------------
      Init
      ---------------------------------------------------------------- */
-  setState('home');
+  // Coming back from a project (index.html#creative) opens the section
+  // again, at the same place in the list.
+  const SCROLL_KEY = 'v-creative-scroll';
+  const wanted = location.hash.slice(1);
+  if (wanted === 'creative' || wanted === 'photography') {
+    if (loadingScreen) loadingScreen.classList.add('is-skipped');
+    body.classList.add('no-slide');
+    setState(wanted);
+    if (wanted === 'creative' && creativePanel) {
+      try { creativePanel.scrollTop = Number(sessionStorage.getItem(SCROLL_KEY)) || 0; } catch (_) { /* ignore */ }
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('no-slide')));
+  } else {
+    setState('home');
+  }
+  if (creativePanel) {
+    creativePanel.addEventListener('click', () => {
+      try { sessionStorage.setItem(SCROLL_KEY, String(creativePanel.scrollTop)); } catch (_) { /* ignore */ }
+    });
+  }
 })();
