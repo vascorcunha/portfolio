@@ -116,6 +116,7 @@ header,
     text-align: center;
     padding: 0 1rem;
     text-box: trim-both cap alphabetic;
+    translate: 0 var(--mid, 0px);   /* iPhone: see "Middle of the glass" in js-home.js */
   }
 }
 
@@ -181,7 +182,7 @@ body[data-state="home"] .menu-block {
   /* The V in the middle of the visible screen, where the sentence was */
   body[data-state="home"] .menu-block {
     transform: translateY(0);
-    transform: translateY(calc(50svh - 47.5vh));
+    transform: translateY(calc(50svh - 47.5vh + var(--mid, 0px)));
   }
 }
 

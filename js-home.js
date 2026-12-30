@@ -19,6 +19,21 @@
   const photographyPanel = document.getElementById('photographyPanel');
 
   /* ----------------------------------------------------------------
+     Middle of the glass (iPhone, Safari, held upright)
+     Safari's bar at the bottom is much taller than the clock at the top,
+     so the middle of the page is higher than the middle of the phone.
+     The sentence and the V move down by the difference (--mid).
+     ---------------------------------------------------------------- */
+  (function () {
+    const ua = navigator.userAgent;
+    if (!loadingScreen || !/iPhone/.test(ua) || !/Version\/.*Safari\//.test(ua)) return;
+    if (!window.matchMedia('(orientation: portrait)').matches || navigator.standalone) return;
+    const clock = screen.height >= 852 && screen.height !== 896 ? 60 : screen.height >= 812 ? 47 : 20;
+    const shift = screen.height / 2 - clock - loadingScreen.offsetHeight / 2;
+    if (shift > 0) document.documentElement.style.setProperty('--mid', Math.min(shift, 60) + 'px');
+  })();
+
+  /* ----------------------------------------------------------------
      Loading screen
      - Animation runs once per browser session via CSS.
      - On refresh (same tab/session), we skip it entirely.
